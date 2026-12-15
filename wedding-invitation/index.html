@@ -614,9 +614,9 @@
             </div>
             <p class="hs relative mt-5 max-w-sm text-[11px] sm:text-xs text-gold-300/90 font-cinzel tracking-[.15em] leading-relaxed" style="--d:3.25s"><i class="fas fa-bell mr-1.5"></i>KINDLY RSVP BY 15 DECEMBER 2026</p>
             <div class="celebration-glance" aria-label="Wedding at a glance">
-                <button type="button" data-day="day1" aria-label="View Day 1, Haldi and Mehendi"><i class="fas fa-sun" aria-hidden="true"></i><span><small>20 JAN · 4:45 PM</small><strong>Haldi &amp; Mehendi</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
-                <button type="button" data-day="day2" aria-label="View Day 2, Nikah"><i class="fas fa-mosque" aria-hidden="true"></i><span><small>21 JAN · 10:00 AM</small><strong>Nikah</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
-                <button type="button" data-day="day2" aria-label="View Day 2, Reception"><i class="fas fa-star" aria-hidden="true"></i><span><small>21 JAN · 6:30 PM</small><strong>Reception / Walima</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
+                <button type="button" data-day="day1" data-event="Haldi &amp; Mehendi" aria-label="View Day 1, Haldi and Mehendi"><i class="fas fa-sun" aria-hidden="true"></i><span><small>20 JAN · 4:45 PM</small><strong>Haldi &amp; Mehendi</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
+                <button type="button" data-day="day2" data-event="Nikah" aria-label="View Day 2, Nikah"><i class="fas fa-mosque" aria-hidden="true"></i><span><small>21 JAN · 10:00 AM</small><strong>Nikah</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
+                <button type="button" data-day="day2" data-event="Reception / Walima" aria-label="View Day 2, Reception"><i class="fas fa-star" aria-hidden="true"></i><span><small>21 JAN · 6:30 PM</small><strong>Reception / Walima</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
             </div>
             <div class="hero-countdown hs relative my-8 w-full max-w-lg px-2" style="--d:2.95s">
                 <p class="font-cinzel text-[10px] sm:text-xs tracking-[.2em] text-gold-400/80 mb-4 uppercase">Counting down to the celebration</p>
@@ -993,7 +993,7 @@
             const addPrayersUntil = at => { while (pray.length && pray[0].at < at) { const p = pray.shift(); const r = el('div', 'pray-row reveal from-l'); r.innerHTML = '<span class="pray-dot"><i class="fas fa-mosque"></i></span>'; r.append(el('b', '', p.n), el('span', 'pray-t', p.alt ? '≈ 4:00 PM (Shafi\'i) · 4:40 PM (Hanafi)' : '≈ ' + p.t), el('span', 'pray-p', 'Prayer space')); list.append(r); } };
             d.events.forEach(ev => {
                 addPrayersUntil(mins(ev.time));
-                const item = el('div', 'relative glass rounded-xl p-5 glow-hover reveal from-l');
+                const item = el('div', 'relative glass rounded-xl p-5 glow-hover reveal from-l'); item.dataset.event = ev.name;
                 const dot = el('span', 'tl-dot absolute -left-[3.05rem] top-5 w-9 h-9 rounded-full bg-emerald-950 border border-gold-500/50 flex items-center justify-center text-gold-400 text-sm');
                 dot.innerHTML = '<i class="fas ' + ev.icon + '"></i>';
                 const row = el('div', 'event-summary');
@@ -1030,7 +1030,11 @@
         }
 
         const tabsEl = document.getElementById('tabs'), panel = document.getElementById('tab-panel');
-        document.querySelectorAll('.celebration-glance button').forEach(b => b.addEventListener('click', () => goDay(b.dataset.day)));
+        document.querySelectorAll('.celebration-glance button').forEach(b => b.addEventListener('click', () => {
+            switchTab(b.dataset.day);
+            const event = [...panel.querySelectorAll('[data-event]')].find(row => row.dataset.event === b.dataset.event);
+            if (event) event.scrollIntoView({behavior:STILL ? 'auto' : 'smooth', block:'start'});
+        }));
         function goDay(id) {
             switchTab(id);
             const y = tabsEl.getBoundingClientRect().top + window.scrollY - document.getElementById('topnav').offsetHeight - 16;
@@ -1378,7 +1382,7 @@
             let seen = false;
             try { seen = !!sessionStorage.getItem('nd27-intro-v3'); } catch (e) {}
             if (seen || location.hash || reduced) { intro.remove(); document.body.classList.add('hero-enter'); return; }
-            let stage = 0, active = true, revealed = false, dragging = false, last, ctx, width, height, ratio, lastCheck = 0;
+            let stage = 0, active = true, revealed = false, dragging = false, last, ctx, width, height, ratio, lastCheck = 0, scratchTravel = 0;
             intro.hidden = false;
             background.forEach(n => n.inert = true);
             document.body.style.overflow = 'hidden';
@@ -1438,10 +1442,11 @@
                 if (!ctx || revealed) return;
                 const data = ctx.getImageData(0,0,width,height).data; let total=0, cleared=0;
                 for(let i=3;i<data.length;i+=4*67) { total++; if(data[i]<128) cleared++; }
-                if (cleared/total >= .24) reveal();
+                if (cleared/total >= .18 || scratchTravel >= width * .85) reveal();
             }
             function stroke(a,b) {
                 if (!ctx || revealed) return;
+                scratchTravel += Math.hypot(b[0]-a[0], b[1]-a[1]);
                 ctx.globalCompositeOperation='destination-out'; ctx.lineCap=ctx.lineJoin='round'; ctx.lineWidth=45*ratio;
                 ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(b[0]+.01,b[1]+.01); ctx.stroke();
                 if(performance.now()-lastCheck>160){lastCheck=performance.now();assess();}
