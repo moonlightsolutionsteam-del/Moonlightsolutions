@@ -417,7 +417,6 @@
         #intro #scratch-card .h-28 { height:100px; }
         #scratch-cv { transition:opacity .18s ease; }
         #intro #reveal-link { min-height:44px; color:#ffedc8; }
-        #intro #enter-btn { min-height:46px; }
         .hero-card { max-width:760px; padding:32px 30px 24px; }
         .hero-card .hs-drop { width:58px; height:58px; margin-bottom:6px; }
         .hero-card .font-arabic { font-size:clamp(1.6rem,3.3vw,2.65rem); }
@@ -600,8 +599,7 @@
                         <canvas id="scratch-cv" class="absolute inset-0 w-full h-full cursor-pointer" aria-label="Scratch to reveal the date"></canvas>
                     </div>
                     <p id="scratch-hint" class="font-cinzel text-[11px] tracking-[.25em] text-gold-400 mt-4">SCRATCH TO REVEAL THE DATE</p>
-                    <button type="button" id="reveal-link" class="text-[11px] text-ivory-200/50 underline mt-2">Reveal date instead</button>
-                    <button type="button" id="enter-btn" class="btn-gold hidden w-full mt-5 py-3 rounded-full font-cinzel text-xs font-bold tracking-widest glow"><i class="fas fa-envelope-open mr-2"></i>OPEN INVITATION</button>
+                    <button type="button" id="reveal-link" class="text-[11px] text-ivory-200/50 underline mt-2">Reveal without scratching</button>
                 </div>
             </div>
         </div>
@@ -873,22 +871,27 @@
         <div class="glass-deep w-full max-w-lg rounded-2xl p-6 sm:p-8 relative glow max-h-[92vh] overflow-y-auto">
             <button onclick="closeRsvp()" class="absolute top-4 right-4 text-ivory-200/60 hover:text-gold-400 text-xl" aria-label="Close"><i class="fas fa-times"></i></button>
 
-            <form id="rsvp-form" onsubmit="submitRsvp(event)" class="space-y-6">
+            <form id="rsvp-form" onsubmit="submitRsvp(event)" class="space-y-4">
                 <div class="text-center">
                     <h3 id="rsvp-title" class="font-cinzel text-2xl font-bold gold-text">Wedding RSVP</h3>
-                    <p class="text-sm text-ivory-200/80 mt-2">Kindly RSVP by <strong class="text-gold-300">15 January 2027</strong>.<br>Fill in your details, then tap Send in WhatsApp.</p>
+                    <p class="text-sm text-ivory-200/80 mt-2">Kindly RSVP by <strong class="text-gold-300">15 January 2027</strong>.<br>Choose your events and confirm on WhatsApp.</p>
                 </div>
 
                 <div class="space-y-3">
-                    <p class="q"><span class="qn">1</span> Guest Information</p>
                     <label class="block"><span class="ql">Full name *</span>
                         <input class="gold-input big" type="text" name="name" required autocomplete="name" placeholder="Full name"></label>
-                    <label class="block"><span class="ql">Contact number *</span>
-                        <input class="gold-input big" type="tel" name="phone" required autocomplete="tel" inputmode="tel" pattern="[0-9+\s\(\)\-]{7,}" placeholder="98765 43210"></label>
                 </div>
 
-                <fieldset class="space-y-3">
-                    <legend class="q"><span class="qn">2</span> Family Affiliation *</legend>
+                <fieldset class="space-y-2">
+                    <legend class="q">Events attending *</legend>
+                    <p class="text-xs text-ivory-200/60">Select all functions you will attend.</p>
+                    <label class="choice day"><input type="checkbox" name="event" value="Day 1 (Wed Jan 20) - Haldi & Mehendi, Shukrana, DJ Night"><i class="fas fa-sun"></i><span><b>Wednesday 20 Jan</b><small>Haldi, Mehendi &amp; DJ Night · Greenwood Resort</small></span></label>
+                    <label class="choice day"><input type="checkbox" name="event" value="Nikah (Thu Jan 21, morning) - Nikah, Lunch & Julwa"><i class="fas fa-mosque"></i><span><b>Thursday 21 Jan, morning</b><small>Nikah at 10 AM and lunch · Vintage Farms</small></span></label>
+                    <label class="choice day"><input type="checkbox" name="event" value="Reception (Thu Jan 21, evening) - Reception / Walima"><i class="fas fa-star"></i><span><b>Thursday 21 Jan, evening</b><small>Reception from 6:30 PM · Vintage Farms</small></span></label>
+                </fieldset>
+
+                <fieldset class="space-y-2">
+                    <legend class="q">Which side are you joining? *</legend>
                     <div class="grid grid-cols-2 gap-2">
                         <label class="choice"><input type="radio" name="side" value="Groom's Guest" required onchange="toggleVendor()"><i class="fas fa-user-tie"></i><span>Groom's side</span></label>
                         <label class="choice"><input type="radio" name="side" value="Bride's Guest" onchange="toggleVendor()"><i class="fas fa-heart"></i><span>Bride's side</span></label>
@@ -913,19 +916,10 @@
                     </div>
                 </fieldset>
 
-                <fieldset class="space-y-2">
-                    <legend class="q"><span class="qn">3</span> Functions Attending *</legend>
-                    <p class="text-xs text-ivory-200/60">Select all functions you will attend.</p>
-                    <label class="choice day"><input type="checkbox" name="event" value="Day 1 (Wed Jan 20) - Haldi & Mehendi, Shukrana, DJ Night"><i class="fas fa-sun"></i><span><b>Wednesday 20 Jan</b><small>Haldi, Mehendi &amp; DJ Night · Greenwood Resort</small></span></label>
-                    <label class="choice day"><input type="checkbox" name="event" value="Nikah (Thu Jan 21, morning) - Nikah, Lunch & Julwa"><i class="fas fa-mosque"></i><span><b>Thursday 21 Jan, morning</b><small>Nikah at 10 AM and lunch · Vintage Farms</small></span></label>
-                    <label class="choice day"><input type="checkbox" name="event" value="Reception (Thu Jan 21, evening) - Reception / Walima"><i class="fas fa-star"></i><span><b>Thursday 21 Jan, evening</b><small>Reception from 6:30 PM · Vintage Farms</small></span></label>
-                </fieldset>
-
                 <fieldset class="space-y-3">
-                    <legend id="who-title" class="q"><span class="qn">4</span> Guest Party *</legend>
-                    <p id="who-note" class="flex gap-2.5 items-start rounded-xl px-3.5 py-3 text-sm leading-snug text-ivory-50 bg-[rgba(245,184,46,.14)] border border-gold-500/40"><i class="fas fa-gift text-gold-400 mt-0.5"></i><span>Please provide the full names of all accompanying guests. This assists us in arranging the <b class="text-gold-300">games</b>, <b class="text-gold-300">rooms</b> and a <b class="text-gold-300">return gift</b> for each person.</span></p>
+                    <legend id="who-title" class="q">Who’s coming? *</legend>
                     <div class="grid grid-cols-2 gap-2">
-                        <label class="choice"><input type="radio" name="who" value="solo" required onchange="setWho()"><i class="fas fa-user"></i><span id="who-solo">Individual</span></label>
+                        <label class="choice"><input type="radio" name="who" value="solo" required onchange="setWho()"><i class="fas fa-user"></i><span id="who-solo">Just me</span></label>
                         <label class="choice"><input type="radio" name="who" value="group" onchange="setWho()"><i class="fas fa-users"></i><span id="who-group">With family</span></label>
                     </div>
                     <div id="members-box" class="hidden space-y-2">
@@ -939,13 +933,20 @@
                     </div>
                 </fieldset>
 
-                <label class="block space-y-2"><span class="q"><span class="qn">5</span> Vegetarian guests</span>
-                    <select class="gold-input big" name="veg" id="veg"><option value="0">No one</option><option value="1">1</option></select></label>
+                <details class="glass rounded-xl px-4 py-2.5">
+                    <summary class="cursor-pointer py-1 font-semibold">Additional details (optional)</summary>
+                    <div class="space-y-3 pt-3">
+                        <label class="block"><span class="ql">Alternate contact number</span>
+                        <input class="gold-input big" type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\(\)\-]{7,}" placeholder="If different from your WhatsApp number"></label>
+                        <label class="block space-y-2"><span class="q">Vegetarian guests</span>
+                            <select class="gold-input big" name="veg" id="veg"><option value="0">No one</option><option value="1">1</option></select></label>
 
-                <label class="block space-y-2"><span class="q"><span class="qn">6</span><span>A message for the couple <span class="text-ivory-200/50 font-normal">(optional)</span></span></span>
-                    <textarea class="gold-input big" name="note" rows="2" placeholder="Your duas and wishes"></textarea></label>
+                        <label class="block space-y-2"><span class="q"><span>A message for the couple</span></span>
+                            <textarea class="gold-input big" name="note" rows="2" placeholder="Your duas and wishes"></textarea></label>
 
-                <p id="rooms-note" class="text-xs text-ivory-200/60"><i class="fas fa-bed mr-1 text-gold-400"></i>Rooms are arranged by the family. Please do not book with the resort.</p>
+                        <p id="rooms-note" class="text-xs text-ivory-200/60"><i class="fas fa-bed mr-1 text-gold-400"></i>Rooms are arranged by the family. Please do not book with the resort.</p>
+                    </div>
+                </details>
 
                 <p id="rsvp-error" class="text-sm text-red-300 min-h-[1em]" role="alert"></p>
                 <button type="submit" class="btn-gold w-full py-4 rounded-xl text-base font-bold tracking-wide glow"><i class="fab fa-whatsapp mr-2" aria-hidden="true"></i>Continue to WhatsApp</button>
@@ -1320,7 +1321,6 @@
             document.getElementById('rooms-note').classList.toggle('hidden', v);
             document.getElementById('members-title').textContent = v ? 'Names of your crew members *' : 'Names of your family members *';
             document.getElementById('who-group').textContent = v ? 'With team' : 'With family';
-            document.getElementById('who-note').classList.toggle('hidden', v);
             document.getElementById('member-word').textContent = 'another person';
             document.getElementById('members-help').textContent = v
                 ? 'Enter the full name of each team member. Contact numbers are optional.'
@@ -1359,7 +1359,7 @@
                 '*RSVP · Nadeem & Dariya’s wedding*',
                 '',
                 'Name: ' + pass.name,
-                'Phone: ' + f.phone.value.trim(),
+                ...(f.phone.value.trim() ? ['Alternate contact: ' + f.phone.value.trim()] : []),
                 'Guest of: ' + pass.side,
                 'Guests: ' + pass.guests,
                 'Vegetarian guests: ' + veg,
@@ -1498,7 +1498,6 @@
             const cv = document.getElementById('scratch-cv');
             const card = document.getElementById('scratch-card');
             const envelopeStage = intro.querySelector('.env-wrap');
-            const enter = document.getElementById('enter-btn');
             const revealLink = document.getElementById('reveal-link');
             const background = [...document.querySelectorAll('body > main, body > nav, body > footer, #music-toggle, #liveBar')];
             const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1551,7 +1550,7 @@
                 if (revealed || !active) return;
                 revealed = true; cv.classList.add('gone'); revealLink.hidden = true;
                 document.getElementById('scratch-hint').textContent = '20–21 JANUARY 2027';
-                enter.classList.remove('hidden'); enter.focus({preventScroll:true});
+                setTimeout(finish, 650);
             }
             function open() {
                 if (!active || stage !== 0) return;
@@ -1582,7 +1581,7 @@
             cv.addEventListener('pointerup',stop); cv.addEventListener('pointercancel',stop);
             document.getElementById('seal').addEventListener('click',open);
             document.getElementById('open-envelope').addEventListener('click',open);
-            revealLink.addEventListener('click',reveal); enter.addEventListener('click',finish);
+            revealLink.addEventListener('click',reveal);
             document.getElementById('skip-intro').addEventListener('click',finish);
             document.addEventListener('keydown',onKey);
         })();
@@ -1665,7 +1664,11 @@
     };
     watchEl('rsvp-error', { childList: true, characterData: true, subtree: true }, n => { if (n.textContent.trim()) shake(); });
     const rf = document.getElementById('rsvp-form');
-    if (rf) rf.addEventListener('invalid', shake, true);
+    if (rf) rf.addEventListener('invalid', e => {
+        const details = e.target.closest('details');
+        if (details) details.open = true;
+        shake();
+    }, true);
     watchEl('rsvp-success', { attributes: true, attributeFilter: ['class'] }, n => { if (!n.classList.contains('hidden')) buzz([15, 60, 15, 60, 40]); });
     watchEl('rsvp-modal', { attributes: true, attributeFilter: ['class'] }, n => { if (!n.classList.contains('opacity-0')) buzz(10); });
     // Good to Know: compact icon tiles that open on tap
