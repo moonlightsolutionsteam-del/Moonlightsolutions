@@ -285,7 +285,7 @@
         html { scroll-padding-top: 94px; }
         body { background:linear-gradient(180deg,#0c6570,#084c55 55%,#073f46); color:var(--ivory); font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
         .gold-text { background:none; color:var(--gold); -webkit-text-fill-color:currentColor; }
-        .shimmer,.ambient,.lantern,.a-flicker,.rsvp-cta,.btn-gold::after { animation:none!important; }
+        .shimmer,.ambient,.a-flicker,.rsvp-cta,.btn-gold::after { animation:none!important; }
         .ambient { display:none; }
         .js .hs,.reveal,.reveal.from-l,.reveal.crest-in,.stagger > *,.reveal .divider { opacity:1; transform:none; animation:none!important; transition:none; }
         .reveal.in .sec-ic { animation:none; }
@@ -606,6 +606,38 @@
         @media(max-width:570px) { .celebration-glance { grid-template-columns:1fr; gap:10px; } }
         @media(prefers-reduced-motion:reduce) { #scratch-card.is-revealed .date-window::after { animation:none; } }
     </style>
+    <style id="hero-viewport-and-lanterns">
+        :root { --wedding-nav-height:68px; }
+        #hero { padding-top:var(--wedding-nav-height); padding-bottom:40px; min-height:100vh; min-height:100svh; }
+        #hero-inner { margin:0 auto; }
+        #hero .hero-cover {
+            position:relative; z-index:2; width:100%;
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            box-sizing:border-box;
+            min-height:calc(100vh - var(--wedding-nav-height));
+            min-height:calc(100svh - var(--wedding-nav-height));
+            padding-block:clamp(28px,6svh,64px) clamp(24px,4svh,48px);
+        }
+        #hero .hero-card { flex-shrink:0; }
+        #hero .hero-actions { flex-shrink:0; }
+        #hero .celebration-glance { margin-top:8px; }
+        #hero .lanterns { top:var(--wedding-nav-height); }
+        #hero .lantern { animation-name:wedding-lantern-sway!important; animation-timing-function:ease-in-out!important; animation-iteration-count:infinite!important; animation-direction:alternate!important; }
+        #hero .lantern svg { animation:wedding-lantern-glow 4s ease-in-out infinite alternate; animation-delay:inherit; }
+        @keyframes wedding-lantern-sway { from { transform:rotate(-7deg); } to { transform:rotate(7deg); } }
+        @keyframes wedding-lantern-glow { from { opacity:.72; } to { opacity:1; } }
+        @media (max-width:767px) {
+            :root { --wedding-nav-height:88px; }
+            #hero .hero-cover { padding-top:38px; }
+            #hero .lanterns { opacity:.78; }
+            #hero .lantern { --w:1.3rem!important; }
+            #hero .lantern i { max-height:2.8rem; }
+            #hero .lantern-extra { display:none; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            #hero .lantern,#hero .lantern svg { animation:none!important; }
+        }
+    </style>
 </head>
 <body class="selection:bg-gold-500 selection:text-emerald-950">
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -688,9 +720,12 @@
                 <div class="lantern" style="left:15%;--w:1.6rem;animation-duration:4.2s;animation-delay:-2s"><i style="height:8rem"></i><svg viewBox="0 0 40 92"><use href="#a-lantern"/></svg></div>
                 <div class="lantern" style="right:5%;--w:2.5rem;animation-duration:6s;animation-delay:-1s"><i style="height:6rem"></i><svg viewBox="0 0 40 92"><use href="#a-lantern"/></svg></div>
                 <div class="lantern" style="right:16%;--w:1.5rem;animation-duration:4.8s;animation-delay:-3s"><i style="height:3.8rem"></i><svg viewBox="0 0 40 92"><use href="#a-lantern"/></svg></div>
+                <div class="lantern lantern-extra" style="left:24%;--w:1.1rem;animation-duration:7s;animation-delay:-4.4s"><i style="height:2.7rem"></i><svg viewBox="0 0 40 92"><use href="#a-lantern"/></svg></div>
+                <div class="lantern lantern-extra" style="right:24%;--w:1.1rem;animation-duration:6.4s;animation-delay:-1.3s"><i style="height:3.1rem"></i><svg viewBox="0 0 40 92"><use href="#a-lantern"/></svg></div>
             </div>
 
             <div id="hero-inner" class="relative w-full flex flex-col items-center">
+            <div class="hero-cover">
             <div class="hero-card relative arch hs w-full max-w-3xl px-5 sm:px-12 pt-14 sm:pt-20 pb-12">
                 <svg class="cluster l" viewBox="0 0 240 210" aria-hidden="true"><use href="#a-cluster"/></svg>
                 <svg class="cluster r" viewBox="0 0 240 210" aria-hidden="true"><use href="#a-cluster"/></svg>
@@ -721,6 +756,7 @@
                 <button onclick="openRsvp()" class="rsvp-cta btn-gold px-6 py-3 rounded-full font-cinzel text-xs font-bold tracking-widest glow"><i class="fas fa-envelope-open-text mr-2"></i>RSVP NOW</button>
             </div>
             <p class="hs relative mt-5 max-w-sm text-[11px] sm:text-xs text-gold-300/90 font-cinzel tracking-[.15em] leading-relaxed" style="--d:3.25s"><i class="fas fa-bell mr-1.5"></i>KINDLY RSVP BY 15 JANUARY 2027</p>
+            </div>
             <div class="celebration-glance" role="group" aria-label="Wedding programme at a glance">
                 <article class="wedding-ticket">
                     <header>
@@ -1043,6 +1079,15 @@
 
     <script defer src="qrcode.js"></script>
     <script>
+        const weddingNav = document.getElementById('topnav');
+        function updateWeddingNavHeight() {
+            const height = Math.ceil(weddingNav.getBoundingClientRect().height);
+            if (height) document.documentElement.style.setProperty('--wedding-nav-height', height + 'px');
+        }
+        updateWeddingNavHeight();
+        if ('ResizeObserver' in window) new ResizeObserver(updateWeddingNavHeight).observe(weddingNav);
+        else addEventListener('resize', updateWeddingNavHeight);
+
         // ---------- Content (edit here) ----------
         const RSVP_WHATSAPP_NUMBER = '919535286680';
         // The publishable Supabase key is used for public wedding updates.
