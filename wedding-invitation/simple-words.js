@@ -25,7 +25,7 @@ window.SIMPLE_WORDS = {
   'DRESS CODE': 'WHAT TO WEAR',
   'Comfortable casual': 'Comfortable everyday clothes',
   'Welcome Address': 'Welcome Speech',
-  "Lunch together, with trivia about the couple on every table. See the Menu for what's cooking.": 'Lunch together, with fun questions about the couple on every table. See the Menu for the food.',
+  "Lunch together, with trivia about the couple on every table.": 'Lunch together, with fun questions about the couple on every table.',
   'Family Face-Off': "Family Games: Groom's Side vs Bride's Side",
   "Groom's side vs bride's side: tug of war (3 points), a lemon-and-spoon relay (2) and dumb charades (2). The side with the most points takes home the trophy and bragging rights for life.":
     'Tug of war (3 points), lemon-and-spoon race (2 points) and dumb charades, acting out movie names (2 points). The side with more points wins the trophy!',
@@ -33,28 +33,28 @@ window.SIMPLE_WORDS = {
   'Optional pool games, with a ring dive and float race for the children (a chocolate for every child). Children only with an adult in the water, and no swimming outside this session.':
     'Pool games if you like, with a ring dive and float race for children (a chocolate for every child). Children only with an adult in the water. No swimming at any other time.',
   'Rooms Handed Over': 'Room Keys Given',
-  "Marigolds, dhol, a petal shower and henna, with high tea. Wear clothes you don't mind getting turmeric on.": 'Marigolds, dhol, a flower-petal shower and mehendi, with tea and snacks. Wear clothes that can get haldi stains.',
+  "Marigolds, dhol, a petal shower and henna, with high tea.": 'Marigolds, dhol, a flower-petal shower and mehendi, with tea and snacks. Wear clothes that can get haldi stains.',
   'Yellow, mustard, green or floral ethnic': 'Yellow, mustard, green or flowery Indian wear',
   'A prayer of gratitude and family duas on floor seating.': 'A thank-you prayer to Allah and family duas, sitting on the floor.',
   'Modest whites or pastels': 'Simple white or light colours',
-  "Fairy lights, family dance entries and dancing to the family's playlist, with musical chairs (ladies and kids) around 9 PM and the chit game at 9:30. Dinner is served through the night; see the Menu.":
-    "Fairy lights, family dance performances and dancing to the family's songs. Musical chairs (ladies and kids) around 9 PM and the chit game at 9:30. Dinner is served all night; see the Menu.",
+  "Fairy lights, family dance entries and dancing to the family's playlist, with musical chairs (ladies and kids) around 9 PM and the chit game at 9:30. Dinner is served through the night.":
+    "Fairy lights, family dance performances and dancing to the family's songs. Musical chairs (ladies and kids) around 9 PM and the chit game at 9:30. Dinner is served all night.",
   'Royal maroon, velvet or festive ethnic': 'Maroon, velvet or festive Indian wear',
-  "Breakfast for staying guests. See the Menu for what's served.": 'Breakfast for guests who stayed overnight. See the Menu for the food.',
+  "Breakfast for staying guests.": 'Breakfast for guests who stayed overnight.',
   'Traditional festive ethnic / pastel formals': 'Traditional Indian wear or light-coloured formal wear',
   'Please be seated by 9:50 AM; if you are driving in that morning, aim to reach the resort by 9:30 AM. Khutbah, Ijab-o-Qubool, Nikahnama signing and dua, with the bride and groom seated facing each other and the Qazi between them. Please switch phones off for the ceremony; our photographer will capture every moment.':
     'Please be seated by 9:50 AM. If you are coming that morning, reach the resort by 9:30 AM. The Qazi leads the Khutbah, Ijab-o-Qubool ("Qubool hai"), signing of the Nikahnama and the dua, with the bride and groom facing each other. Please switch your phone off; our photographer will take all the photos.',
   'Post-Nikah Refreshments & Photos': 'Snacks & Family Photos',
   'Refreshments for everyone. Close family, please stay near the stage after the Nikah: family photos are taken one family at a time, and a coordinator from each side will call your group.':
     'Snacks and drinks for everyone. Close family, please stay near the stage after the Nikah: photos are taken one family at a time, and someone from your side will call your group.',
-  "Lunch together after the Nikah. See the Menu for what's cooking.": 'Lunch together after the Nikah. See the Menu for the food.',
+  "Lunch together after the Nikah.": 'Lunch together after the Nikah.',
   'The mirror and Quran ritual under a dupatta canopy, with blessings from the elders.': 'The couple see each other in a mirror, with the Quran, under a dupatta, and the elders give their blessings.',
   'Teams of four, each mixing both families, follow six clues about the couple around the resort. The first team to the treasure box wins; prizes at the Sundowner.':
     'Teams of four (people from both families mixed) follow six clues about the couple around the resort. The first team to find the treasure box wins; prizes at evening tea.',
   'Sundowner Tea': 'Evening Tea',
   'Royal black, emerald or formal bespoke wear': 'Black, emerald green or your best formal wear',
-  'Coming just for the evening? Please reach the resort by 6:15 PM, park and show your entry pass at the entrance. Guests are seated from 6:30 PM and the couple enters at 7:15 PM. Photos with the couple on stage start at 7:30 PM; please stay seated until a coordinator calls your family, so every group gets its turn. Expect a few surprises from the groom, then dinner from 8:00 PM (see the Menu).':
-    'Coming only for the evening? Please reach the resort by 6:15 PM, park, and show your entry pass at the gate. Seating from 6:30 PM; the couple comes in at 7:15 PM. Stage photos with the couple start at 7:30 PM; please stay seated until someone calls your family, so every family gets a turn. A few surprises from the groom, then dinner from 8:00 PM (see the Menu).',
+  'Coming just for the evening? Please reach the resort by 6:15 PM, park and show your entry pass at the entrance. Guests are seated from 6:30 PM and the couple enters at 7:15 PM. Photos with the couple on stage start at 7:30 PM; please stay seated until a coordinator calls your family, so every group gets its turn. Expect a few surprises from the groom, then dinner from 8:00 PM.':
+    'Coming only for the evening? Please reach the resort by 6:15 PM, park, and show your entry pass at the gate. Seating from 6:30 PM; the couple comes in at 7:15 PM. Stage photos with the couple start at 7:30 PM; please stay seated until someone calls your family, so every family gets a turn. A few surprises from the groom, then dinner from 8:00 PM.',
   "The bride's farewell from her family with duas, then goodbyes. Staying guests, please return room keys at the front desk; checkout is by 10:00 PM.":
     "The bride's farewell (vidaai) from her family with duas, then goodbyes. If you stayed overnight, please return your room key at the front desk by 10:00 PM.",
 
@@ -75,7 +75,7 @@ window.SIMPLE_WORDS = {
 
   // Good to know
   'Guest Guidelines': 'Please Note',
-  "Questions about the RSVP, rooms, food or travel? Call or WhatsApp your side's family coordinator above.": 'Any question about your reply, rooms, food or travel? Call or WhatsApp your family contact above.',
+  "Questions about the RSVP, rooms, food or travel? Please contact your family's coordinator directly.": 'Any question about your reply, rooms, food or travel? Please contact your family coordinator directly.',
   'RSVP is mandatory': 'Please tell us if you are coming',
   'Please RSVP on this page by': 'Please reply on this page by',
   ', so we can confirm final numbers with the resort and caterer. You will get an entry pass with a QR code. Save it on your phone and show it at the entrance.':
@@ -94,7 +94,7 @@ window.SIMPLE_WORDS = {
     'The pool is open only during pool time on Day 1, and you swim at your own risk. No swimming after a heavy meal, after dark, or at any other time.',
   'Please look after your own cash, jewellery, phones and luggage, and lock your room whenever you step out. The resort and the host families are not responsible for loss or damage.':
     'Please look after your own cash, jewellery, phones and bags, and lock your room when you go out. The resort and the families cannot be responsible if anything is lost or damaged.',
-  'Bring any regular medication. Tell your family coordinator (contacts above) in advance about allergies or dietary needs. Drinking water is set up around the lawn, and a first-aid kit is at the coordination desk.':
+  'Bring any regular medication. Tell your family coordinator in advance about allergies or dietary needs. Drinking water is set up around the lawn, and a first-aid kit is at the coordination desk.':
     'Bring any medicines you take. Tell your family contact (numbers above) early about any allergy or food you cannot eat. Drinking water is kept around the lawn, and a first-aid kit is at the help desk.',
   'Please treat rooms, furniture and plants with care. Any damage charged by the resort is payable by the guest responsible. No smoking inside rooms or cottages.':
     'Please take care of the rooms, furniture and plants. If the resort charges for any damage, the person who caused it pays. No smoking inside rooms or cottages.',
@@ -106,7 +106,7 @@ window.SIMPLE_WORDS = {
   'Checkout': 'Leaving',
   'Rooms and cottages must be vacated and keys returned by 10:00 PM on Thursday 21 January.': 'Please empty your room and return the key by 10:00 PM on Thursday 21 January.',
   'Harmony & respect': 'Be kind',
-  'This is a celebration of two families becoming one. Please be patient and kind, and raise any concern quietly with your family coordinator (contacts above), not in front of guests.':
+  'This is a celebration of two families becoming one. Please be patient and kind, and raise any concern quietly with your family coordinator, not in front of guests.':
     'Two families are becoming one. Please be patient and kind, and if something is wrong, tell your family contact quietly, not in front of guests.',
   'Crafted with warm wishes for our cherished family & friends.': 'Made with love for our family and friends.',
 
