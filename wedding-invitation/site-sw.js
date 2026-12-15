@@ -1,6 +1,6 @@
 // Keeps the invitation, its itinerary, and the guest's entry pass available when the resort signal drops.
 // Pages: network first, saved copy only when the network fails. Fonts and icons: saved copy first. Database calls are never cached.
-const CACHE = 'nd27-site-v4';
+const CACHE = 'nd27-site-v5';
 const SHELL = ['./', 'index.html', 'site.css', 'qrcode.js', 'team.html', 'og-vintage.jpg'];
 const ASSET_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

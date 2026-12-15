@@ -498,6 +498,69 @@
             #intro,.hero-enter .hero-card,.hero-enter .hero-card .names,.hero-enter .lanterns,.hero-enter .hero-actions,.hero-enter .celebration-glance,.reveal.soft-arrive { animation:none!important; transition:none!important; opacity:1;transform:none; }
         }
     </style>
+
+    <style id="light-teal-wedding">
+        :root { --teal:#0e838b; --deep:#0d7078; --gold:#ffe4aa; --ivory:#fffaf0; }
+        body { background:linear-gradient(180deg,#168f98,#0f7b86 58%,#107681); color:#fffaf0; }
+        #intro { background:radial-gradient(ellipse at 50% 28%,#28b5b0 0%,#14969b 48%,#0d7b88 100%); }
+        #intro .env-back { background:#12909a; border-color:#ffe4aa; }
+        #intro .env-front { background:linear-gradient(154deg,#2bbcba,#138593); }
+        #intro .env-flap { background:linear-gradient(180deg,#39c6c0,#169aa1); }
+        #intro #scratch-card .arch { background:linear-gradient(160deg,#188c93,#0d7280); border-color:#ffe0a1; }
+        #intro #scratch-card .h-28 > div { background:#137d87; }
+        #hero { background:radial-gradient(ellipse at 50% 8%,#25ada9 0%,#14949a 47%,#0d7e89 100%); }
+        #hero > .geo { opacity:.09; }
+        #topnav,#topnav.at-top { background:#137f88; border-color:#e9cc8b80; }
+        .hero-card { background:linear-gradient(150deg,rgba(23,151,153,.93),rgba(13,112,123,.96)); border-color:#ffe3a8c9; box-shadow:0 10px 36px rgba(2,67,77,.16); }
+        .hero-card::before { border-color:#ffe3a85c; }
+        .hero-card .names,.hero-card .font-arabic { color:#ffe6b0; }
+        .hero-venue,.hero-card .font-light { color:#fff8e7; }
+        .glass { background:rgba(255,255,255,.1); border-color:#f4d89b77; }
+        .glass-deep { background:#158690; border-color:#f4d89b85; }
+        .band-deep { --band:#13828a; } .band-light { --band:#18919a; }
+        footer.band { --band:#117d88!important; }
+        .gold-text { color:#ffe6b0; }
+        #hero .btn-gold,#topnav .btn-gold,#intro .btn-gold { background:linear-gradient(120deg,#fff0c8,#efc878); color:#173e43; }
+        .celebration-glance button { background:linear-gradient(135deg,rgba(255,244,210,.19),rgba(255,255,255,.08)); border-color:#ffe0a17a; }
+        .celebration-glance button:hover { background:rgba(255,249,220,.22); }
+        .celebration-glance small,.celebration-glance button > i { color:#ffe8b6; }
+        .guest-essentials > div { background:#168b94; border-color:#fbe2a56e; }
+        .guide-full { background:#16848e; border-color:#f6dba477; }
+        #tab-panel > div { background:#117984; border-color:#f4d89b84; }
+        #tab-panel .tl > .glass { background:#168d96; border-color:#f6dfa76b; }
+        #tab-panel .salah { background:#11828c; }
+        #tab-panel .pray-row { color:#fff0ce; }
+        #venue-grid > div { background:#158992; }
+        #venue-grid a { background:#ffe2a4; color:#183f44; }
+        #music-toggle,#intro-music-toggle { background:#13838d; color:#ffe6b0; border:1px solid #ffe4aa9e; box-shadow:0 4px 12px rgba(0,0,0,.13); }
+        #intro-music-toggle { position:absolute; z-index:6; bottom:max(18px,env(safe-area-inset-bottom)); right:20px; height:44px; width:44px; border-radius:50%; display:grid; place-items:center; }
+        #liveBar { background:#10717b; color:#fff5dc; }
+        /* RSVP is an ivory invitation card with bright teal controls and gold details. */
+        #rsvp-modal { color-scheme:light; background:rgba(5,63,71,.58); }
+        #rsvp-modal > div { background:linear-gradient(180deg,#fffdf7,#fff7e7); color:#174c52; border:2px solid #e7c785; box-shadow:0 16px 50px rgba(5,60,68,.24); }
+        #rsvp-modal .gold-text,#rsvp-modal h3,#rsvp-modal h4 { color:#0c727a; }
+        #rsvp-modal [class*="text-ivory"],#rsvp-modal [class*="text-gold"] { color:#245f65!important; }
+        #rsvp-modal .q { color:#115b62; font-weight:700; }
+        #rsvp-modal .qn { background:#d5eee9; color:#0f6871; border:1px solid #a0d6ce; }
+        #rsvp-modal .ql { color:#24565d; font-weight:600; }
+        #rsvp-modal .gold-input { background:#fff; color:#153e44; border:1px solid #abd5d0; }
+        #rsvp-modal .gold-input::placeholder { color:#69888b; opacity:1; }
+        #rsvp-modal .gold-input:focus { border-color:#108e90; box-shadow:0 0 0 3px #14969b20; }
+        #rsvp-modal select.gold-input option { background:#fff; color:#153e44; }
+        #rsvp-modal .choice { background:#fff; border:1px solid #bcdcd6; color:#174c52; }
+        #rsvp-modal .choice i { color:#158d91; }
+        #rsvp-modal .choice input { accent-color:#13858a; }
+        #rsvp-modal .choice:has(input:checked) { background:#e1f4ef; border-color:#16a19e; box-shadow:0 0 0 1px #16a19e; }
+        #rsvp-modal .choice.day small { color:#497176; }
+        #rsvp-modal #who-note { background:#f5e7c8; border:1px solid #eccf98; color:#4e5b52; }
+        #rsvp-modal .glass { background:#e4f4ef; color:#145f66; border-color:#b8dad2; }
+        #rsvp-modal .btn-gold { background:linear-gradient(110deg,#119b9c,#12848b); color:white; box-shadow:none; }
+        #rsvp-modal .btn-gold:hover { background:#0b757d; }
+        #rsvp-modal .btn-gold i { color:white; }
+        #rsvp-modal #rsvp-error { color:#aa2635; }
+        #rsvp-modal #pass-cv { border:1px solid #dfc17e; box-shadow:0 6px 18px #12626a24; }
+        #rsvp-modal button:focus-visible,#rsvp-modal input:focus-visible { outline:2px solid #0c8e94; outline-offset:2px; }
+    </style>
 </head>
 <body class="selection:bg-gold-500 selection:text-emerald-950">
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -506,6 +569,7 @@
     <!-- Envelope intro -->
     <div id="intro" hidden class="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-[radial-gradient(ellipse_at_center,#17b3ae,#0a7480_75%)]" role="dialog" aria-modal="true" aria-label="Wedding invitation">
         <div class="absolute inset-0 opacity-[.12] geo pointer-events-none"></div>
+        <button type="button" id="intro-music-toggle" onclick="toggleAudio()" aria-label="Mute background music" title="Mute background music"><i class="fas fa-volume-high" aria-hidden="true"></i></button>
         <button type="button" id="skip-intro" class="absolute top-4 right-4 font-cinzel text-[11px] tracking-[.25em] text-gold-400/80 hover:text-gold-300 px-3 py-2">SKIP TO INVITATION</button>
         <div class="relative grid place-items-center w-full">
             <div class="stage env-wrap text-center">
@@ -547,8 +611,8 @@
         <!-- Placeholder soft instrumental. Replace with a local shehnai/flute .mp3 for reliability. -->
         <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=flute-soft-ambient-112338.mp3" type="audio/mpeg">
     </audio>
-    <button id="music-toggle" onclick="toggleAudio()" class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full glass-deep text-gold-400 flex items-center justify-center glow hover:scale-110 transition-transform" title="Toggle music" aria-label="Toggle background music">
-        <i id="music-icon" class="fas fa-music"></i>
+    <button id="music-toggle" onclick="toggleAudio()" class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full glass-deep text-gold-400 flex items-center justify-center glow hover:scale-110 transition-transform" title="Toggle music" aria-label="Play background music">
+        <i id="music-icon" class="fas fa-volume-xmark"></i>
     </button>
 
     <!-- Nav -->
@@ -1317,7 +1381,7 @@
             const W = 640, H = 1020; cv.width = W; cv.height = H;
             const c = cv.getContext('2d'), gold = c.createLinearGradient(0, 0, W, 0);
             gold.addColorStop(0, '#fff0b8'); gold.addColorStop(.5, '#f5b82e'); gold.addColorStop(1, '#d99a12');
-            const bg = c.createRadialGradient(W / 2, 200, 40, W / 2, 400, 800); bg.addColorStop(0, '#16b0aa'); bg.addColorStop(1, '#0a6f7a');
+            const bg = c.createRadialGradient(W / 2, 200, 40, W / 2, 400, 800); bg.addColorStop(0, '#27b7b2'); bg.addColorStop(1, '#0e7986');
             c.fillStyle = bg; c.fillRect(0, 0, W, H);
             c.strokeStyle = gold; c.lineWidth = 3; c.strokeRect(20, 20, W - 40, H - 40);
             c.lineWidth = 1; c.strokeRect(32, 32, W - 64, H - 64);
@@ -1368,6 +1432,48 @@
         updateCtas();
 
 
+
+        // Start music with the first guest gesture. Respect the guest's mute choice.
+        const backgroundAudio = document.getElementById('bg-music');
+        let musicWanted = true;
+        try { musicWanted = localStorage.getItem('nd27-music') !== 'muted'; } catch (e) {}
+        backgroundAudio.volume = .45;
+        function updateMusicIcon() {
+            const playing = !backgroundAudio.paused && !backgroundAudio.ended;
+            const enabled = musicWanted && playing;
+            for (const btn of [document.getElementById('music-toggle'),document.getElementById('intro-music-toggle')]) {
+                if (!btn) continue;
+                btn.setAttribute('aria-label', enabled ? 'Mute background music' : 'Play background music');
+                btn.title = enabled ? 'Mute background music' : 'Play background music';
+                btn.setAttribute('aria-pressed',String(enabled));
+                const icon = btn.querySelector('i');
+                if (icon) icon.className = 'fas ' + (enabled ? 'fa-volume-high' : 'fa-volume-xmark');
+            }
+        }
+        function startMusic() {
+            if (!musicWanted || !backgroundAudio.paused) return;
+            backgroundAudio.play().then(updateMusicIcon).catch(updateMusicIcon);
+        }
+        function toggleAudio() {
+            if (!backgroundAudio.paused) {
+                musicWanted=false; backgroundAudio.pause();
+            } else {
+                musicWanted=true; startMusic();
+            }
+            try { localStorage.setItem('nd27-music',musicWanted ? 'on' : 'muted'); } catch (e) {}
+            updateMusicIcon();
+        }
+        backgroundAudio.addEventListener('play', () => { if (!musicWanted) backgroundAudio.pause(); });
+        ['play','pause','ended','error'].forEach(event => backgroundAudio.addEventListener(event,updateMusicIcon));
+        updateMusicIcon();
+        // Returning guests may arrive directly at the programme; browsers require interaction for audio.
+        function firstMusicGesture(e) {
+            if (e.target.closest && e.target.closest('#music-toggle,#intro-music-toggle')) return;
+            startMusic();
+        }
+        document.addEventListener('click', firstMusicGesture, {once:true,capture:true});
+        if (!document.getElementById('intro') || document.getElementById('intro').hidden) startMusic();
+
         // A brief, optional envelope and scratch-card experience for first-time visitors.
         (function () {
             const intro = document.getElementById('intro');
@@ -1389,6 +1495,7 @@
             document.getElementById('seal').focus({preventScroll:true});
             function finish() {
                 if (!active) return;
+                startMusic();
                 active = false;
                 try { sessionStorage.setItem('nd27-intro-v3', '1'); } catch (e) {}
                 background.forEach(n => n.inert = false);
@@ -1431,6 +1538,7 @@
             }
             function open() {
                 if (!active || stage !== 0) return;
+                startMusic();
                 stage = 1; env.classList.add('open'); envelopeStage.inert = true;
                 setTimeout(() => {
                     if (!active) return;
@@ -1461,14 +1569,6 @@
             document.getElementById('skip-intro').addEventListener('click',finish);
             document.addEventListener('keydown',onKey);
         })();
-
-        // ---------- Audio ----------
-        let playing = false;
-        function toggleAudio() {
-            const a = document.getElementById('bg-music'), i = document.getElementById('music-icon');
-            if (playing) { a.pause(); playing = false; i.className = 'fas fa-music'; }
-            else a.play().then(() => { playing = true; i.className = 'fas fa-pause'; }).catch(() => {});
-        }
 
         // ---------- happening now (20–21 Jan), live note from the family, shared photo album ----------
         // Preview any moment with ?now=2027-01-20T17:00 (India time)
