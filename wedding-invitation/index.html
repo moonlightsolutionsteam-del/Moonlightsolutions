@@ -560,6 +560,52 @@
         #rsvp-modal #pass-cv { border:1px solid #dfc17e; box-shadow:0 6px 18px #12626a24; }
         #rsvp-modal button:focus-visible,#rsvp-modal input:focus-visible { outline:2px solid #0c8e94; outline-offset:2px; }
     </style>
+    <style id="wedding-stationery">
+        .date-window { isolation:isolate; }
+        .date-window::after {
+            content:""; position:absolute; inset:0; pointer-events:none;
+            background:linear-gradient(110deg,transparent 24%,#fff1b3 49%,transparent 74%);
+            opacity:0; transform:translateX(-120%);
+        }
+        #scratch-card.is-revealed .date-window::after { animation:date-glint .55s ease-out both; }
+        @keyframes date-glint {
+            0% { transform:translateX(-120%); opacity:0; }
+            28% { opacity:.58; }
+            100% { transform:translateX(120%); opacity:0; }
+        }
+        #scratch-card.is-revealed #scratch-hint { color:#fff3d0; }
+        #hero .hero-card {
+            background:radial-gradient(ellipse at 50% 0%,#1aa5a3 0%,#138b96 58%,#0e7684 100%);
+            box-shadow:0 20px 45px #053a4e42,inset 0 0 0 5px #fff4c014;
+        }
+        #hero .hero-card::before { border-style:double; border-width:3px; }
+        .celebration-glance {
+            width:min(100%,760px); grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:14px; margin-top:24px; text-align:left;
+        }
+        .wedding-ticket {
+            position:relative; overflow:hidden; display:flex; flex-direction:column;
+            color:#183f44; background:linear-gradient(155deg,#fff7e4,#f7e7c7);
+            border:1px solid #ffe3a9; border-radius:16px; box-shadow:0 10px 22px #083e5138;
+        }
+        .wedding-ticket:nth-child(2) { background:linear-gradient(155deg,#fffaf0,#dcefe9); border-color:#a6d5cd; }
+        .wedding-ticket > header { padding:15px 17px 13px; border-bottom:1px dashed #53675b66; }
+        .wedding-ticket .ticket-date { font:700 .69rem/1.3 'Plus Jakarta Sans',sans-serif; letter-spacing:.13em; color:#315f61; }
+        .wedding-ticket h3 { margin:.26rem 0 0; font:700 clamp(1.1rem,3vw,1.44rem)/1.2 Cinzel,Georgia,serif; }
+        .wedding-ticket .ticket-events { display:grid; padding:3px 10px 7px; }
+        .celebration-glance .wedding-ticket button {
+            display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
+            gap:9px; width:100%; min-height:44px; padding:7px; color:#19484c;
+            text-align:left; border:0; border-radius:8px; background:transparent;
+        }
+        .celebration-glance .wedding-ticket button:hover { background:#12606814; }
+        .celebration-glance .wedding-ticket button:focus-visible { outline:2px solid #1a676c; outline-offset:-2px; }
+        .celebration-glance .wedding-ticket button strong { color:#17474c; font-size:.82rem; }
+        .celebration-glance .wedding-ticket button time { color:#345d60; font-size:.7rem; white-space:nowrap; }
+        .wedding-ticket .ticket-arrow { color:#1f6568; font-size:1.2rem; line-height:1; }
+        @media(max-width:570px) { .celebration-glance { grid-template-columns:1fr; gap:10px; } }
+        @media(prefers-reduced-motion:reduce) { #scratch-card.is-revealed .date-window::after { animation:none; } }
+    </style>
 </head>
 <body class="selection:bg-gold-500 selection:text-emerald-950">
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -591,10 +637,10 @@
                     <p class="font-arabic text-2xl gold-text" dir="rtl" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
                     <p class="font-script text-4xl sm:text-5xl gold-text mt-3">Nadeem &amp; Dariya</p>
                     <p class="text-xs text-ivory-200/80 tracking-wide mt-2">request the honour of your presence at their wedding</p>
-                    <div class="relative h-28 mt-6 rounded-xl overflow-hidden border border-gold-500/50">
+                    <div class="date-window relative h-28 mt-6 rounded-xl overflow-hidden border border-gold-500/50">
                         <div class="absolute inset-0 flex flex-col items-center justify-center bg-emerald-950">
                             <span class="font-cinzel text-xl sm:text-2xl font-bold gold-text tracking-wider">JANUARY 20 · 21</span>
-                            <span class="font-cinzel text-[11px] tracking-[.3em] text-gold-400 mt-1">2027 · BENGALURU</span>
+                            <span class="font-cinzel text-[11px] tracking-[.25em] text-gold-400 mt-1">BENGALURU · 2027</span>
                         </div>
                         <canvas id="scratch-cv" class="absolute inset-0 w-full h-full cursor-pointer" aria-label="Scratch to reveal the date"></canvas>
                     </div>
@@ -660,7 +706,7 @@
                 </h1>
 
                 <p class="hs max-w-md mx-auto text-ivory-200/80 text-sm sm:text-base font-light tracking-wide my-6" style="--d:2.5s">
-                    Together with their families, invite you to celebrate their wedding.
+                    Together with our families, we’d love to have you with us as we begin our life together.
                 </p>
 
                 <div style="--d:2.65s" class="hs inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 px-5 py-2 rounded-full glass text-gold-300 font-cinzel text-[11px] sm:text-sm tracking-widest">
@@ -675,10 +721,35 @@
                 <button onclick="openRsvp()" class="rsvp-cta btn-gold px-6 py-3 rounded-full font-cinzel text-xs font-bold tracking-widest glow"><i class="fas fa-envelope-open-text mr-2"></i>RSVP NOW</button>
             </div>
             <p class="hs relative mt-5 max-w-sm text-[11px] sm:text-xs text-gold-300/90 font-cinzel tracking-[.15em] leading-relaxed" style="--d:3.25s"><i class="fas fa-bell mr-1.5"></i>KINDLY RSVP BY 15 JANUARY 2027</p>
-            <div class="celebration-glance" aria-label="Wedding at a glance">
-                <button type="button" data-day="day1" data-event="Haldi &amp; Mehendi" aria-label="View Day 1, Haldi and Mehendi"><i class="fas fa-sun" aria-hidden="true"></i><span><small>20 JAN · 4:45 PM</small><strong>Haldi &amp; Mehendi</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
-                <button type="button" data-day="day2" data-event="Nikah" aria-label="View Day 2, Nikah"><i class="fas fa-mosque" aria-hidden="true"></i><span><small>21 JAN · 10:00 AM</small><strong>Nikah</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
-                <button type="button" data-day="day2" data-event="Reception / Walima" aria-label="View Day 2, Reception"><i class="fas fa-star" aria-hidden="true"></i><span><small>21 JAN · 6:30 PM</small><strong>Reception / Walima</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
+            <div class="celebration-glance" role="group" aria-label="Wedding programme at a glance">
+                <article class="wedding-ticket">
+                    <header>
+                        <p class="ticket-date">WEDNESDAY · 20 JANUARY</p>
+                        <h3>Greenwood Resort</h3>
+                    </header>
+                    <div class="ticket-events">
+                        <button type="button" data-day="day1" data-event="Haldi &amp; Mehendi">
+                            <strong>Haldi &amp; Mehendi</strong><time datetime="2027-01-20T16:45:00+05:30">4:45 PM</time><span class="ticket-arrow" aria-hidden="true">›</span>
+                        </button>
+                        <button type="button" data-day="day1" data-event="DJ Night &amp; Dinner">
+                            <strong>DJ Night</strong><time datetime="2027-01-20T20:00:00+05:30">8:00 PM</time><span class="ticket-arrow" aria-hidden="true">›</span>
+                        </button>
+                    </div>
+                </article>
+                <article class="wedding-ticket">
+                    <header>
+                        <p class="ticket-date">THURSDAY · 21 JANUARY</p>
+                        <h3>Vintage Farms</h3>
+                    </header>
+                    <div class="ticket-events">
+                        <button type="button" data-day="day2" data-event="Nikah">
+                            <strong>Nikah</strong><time datetime="2027-01-21T10:00:00+05:30">10:00 AM</time><span class="ticket-arrow" aria-hidden="true">›</span>
+                        </button>
+                        <button type="button" data-day="day2" data-event="Reception / Walima">
+                            <strong>Reception / Walima</strong><time datetime="2027-01-21T18:30:00+05:30">6:30 PM</time><span class="ticket-arrow" aria-hidden="true">›</span>
+                        </button>
+                    </div>
+                </article>
             </div>
             <div class="hero-countdown hs relative my-8 w-full max-w-lg px-2" style="--d:2.95s">
                 <p class="font-cinzel text-[10px] sm:text-xs tracking-[.2em] text-gold-400/80 mb-4 uppercase">Counting down to the celebration</p>
@@ -1541,14 +1612,26 @@
                 const g = ctx.createLinearGradient(0, 0, width, height);
                 g.addColorStop(0,'#fff0b8'); g.addColorStop(.5,'#e5bf75'); g.addColorStop(1,'#c99a4d');
                 ctx.fillStyle = g; ctx.fillRect(0,0,width,height);
-                ctx.strokeStyle = 'rgba(112,80,27,.2)';
-                for(let x=-height; x<width; x+=18*ratio) { ctx.beginPath(); ctx.moveTo(x,height); ctx.lineTo(x+height,0); ctx.stroke(); }
-                ctx.fillStyle='#163b3d'; ctx.font='600 '+13*ratio+'px system-ui, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-                ctx.fillText('SCRATCH HERE',width/2,height/2);
+                ctx.strokeStyle = '#8f67224d';
+                for (let offset = -height; offset <= height; offset += 7 * ratio) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, offset);
+                    ctx.bezierCurveTo(width * .33, offset + height, width * .66, offset - height, width, offset + height);
+                    ctx.stroke();
+                }
+                ctx.strokeStyle = '#795b2a8a';
+                ctx.strokeRect(7 * ratio, 7 * ratio, width - 14 * ratio, height - 14 * ratio);
+                ctx.fillStyle = '#17464a';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = 'italic ' + 29 * ratio + 'px Georgia, serif';
+                ctx.fillText('N & D', width / 2, height * .43);
+                ctx.font = '600 ' + 11 * ratio + 'px system-ui, sans-serif';
+                ctx.fillText('SCRATCH HERE', width / 2, height * .73);
             }
             function reveal() {
                 if (revealed || !active) return;
-                revealed = true; cv.classList.add('gone'); revealLink.hidden = true;
+                revealed = true; cv.classList.add('gone'); card.classList.add('is-revealed'); revealLink.hidden = true;
                 document.getElementById('scratch-hint').textContent = '20–21 JANUARY 2027';
                 setTimeout(finish, 650);
             }
