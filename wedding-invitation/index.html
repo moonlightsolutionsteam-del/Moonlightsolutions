@@ -766,7 +766,7 @@
                 <div class="grid md:grid-cols-2 gap-4 reveal stagger">
                     <div class="glass rounded-xl p-4 flex gap-3">
                         <i class="fas fa-ticket text-gold-400 mt-1 w-5 text-center"></i>
-                        <div><h4 class="font-cinzel font-bold text-gold-300 text-sm">RSVP is mandatory</h4><p class="text-xs sm:text-sm text-ivory-200/80 leading-relaxed mt-1">Please RSVP on this page by <strong class="text-gold-300">15 January 2027</strong>, so we can confirm final numbers with the resort and caterer. You will get an entry pass with a QR code. Save it on your phone and show it at the entrance.</p></div>
+                        <div><h4 class="font-cinzel font-bold text-gold-300 text-sm">RSVP is mandatory</h4><p class="text-xs sm:text-sm text-ivory-200/80 leading-relaxed mt-1">Please RSVP by <strong class="text-gold-300">15 January 2027</strong>. Complete the form and tap Send in WhatsApp so we can confirm numbers. You will get an entry pass with a QR code. Save it on your phone and show it at the entrance.</p></div>
                     </div>
                     <div class="glass rounded-xl p-4 flex gap-3">
                         <i class="fas fa-clock text-gold-400 mt-1 w-5 text-center"></i>
@@ -876,7 +876,7 @@
             <form id="rsvp-form" onsubmit="submitRsvp(event)" class="space-y-6">
                 <div class="text-center">
                     <h3 id="rsvp-title" class="font-cinzel text-2xl font-bold gold-text">Wedding RSVP</h3>
-                    <p class="text-sm text-ivory-200/80 mt-2">Kindly RSVP by <strong class="text-gold-300">15 January 2027</strong>.<br>An entry pass will be issued for presentation at the entrance.</p>
+                    <p class="text-sm text-ivory-200/80 mt-2">Kindly RSVP by <strong class="text-gold-300">15 January 2027</strong>.<br>Fill in your details, then tap Send in WhatsApp.</p>
                 </div>
 
                 <div class="space-y-3">
@@ -948,14 +948,17 @@
                 <p id="rooms-note" class="text-xs text-ivory-200/60"><i class="fas fa-bed mr-1 text-gold-400"></i>Rooms are arranged by the family. Please do not book with the resort.</p>
 
                 <p id="rsvp-error" class="text-sm text-red-300 min-h-[1em]" role="alert"></p>
-                <button type="submit" class="btn-gold w-full py-4 rounded-xl text-base font-bold tracking-wide glow"><i class="fas fa-paper-plane mr-2"></i>Submit RSVP</button>
+                <button type="submit" class="btn-gold w-full py-4 rounded-xl text-base font-bold tracking-wide glow"><i class="fab fa-whatsapp mr-2" aria-hidden="true"></i>Continue to WhatsApp</button>
             </form>
 
             <div id="rsvp-success" class="hidden text-center space-y-3">
                 <p class="font-cinzel text-xs text-gold-400 tracking-widest uppercase">JazakAllah Khair</p>
                 <h4 class="font-cinzel text-xl font-bold gold-text">Your Entry Pass</h4>
                 <canvas id="pass-cv" class="mx-auto w-full max-w-[20rem] rounded-2xl glow" aria-label="Your wedding entry pass"></canvas>
-                <p id="pass-email-note" class="text-xs text-ivory-200/80">Your email app has opened with your RSVP. Please press <strong>Send</strong> so the family has your reply.</p>
+                <div id="pass-whatsapp" class="hidden space-y-2">
+                    <p class="text-xs text-ivory-200/80">Tap <strong>Send</strong> in WhatsApp to complete your RSVP. Then save your entry pass.</p>
+                    <a id="pass-whatsapp-link" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-bold"><i class="fab fa-whatsapp" aria-hidden="true"></i>Open WhatsApp</a>
+                </div>
                 <p class="text-xs text-ivory-200/60">Save this pass to your phone and show it at the entrance. You can reopen it any time from this page.</p>
                 <div id="cal-links" class="glass rounded-xl p-3 text-xs text-ivory-200/85 space-y-2 text-left"></div>
                 <div class="flex flex-wrap justify-center gap-3 pt-1">
@@ -969,9 +972,8 @@
     <script defer src="qrcode.js"></script>
     <script>
         // ---------- Content (edit here) ----------
-        const RSVP_EMAIL = 'moonlightsolutionsteam@gmail.com'; // fallback: opens the guest's email app, prefilled
-        // Guest list database (Supabase). The publishable key is meant to be public: it can only submit RSVPs.
-        // Set SUPABASE_URL to '' to fall back to email only.
+        const RSVP_WHATSAPP_NUMBER = '919535286680';
+        // The publishable Supabase key is used for public wedding updates.
         const SUPABASE_URL = 'https://zzpuabrnthdzswwbodsk.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_Prl5rew1ifRF7WyYNopZSA_wt-JaT4a';
         const mapUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
@@ -1251,13 +1253,15 @@
         function updateCtas() { const has = !!loadPass(); document.querySelectorAll('.rsvp-cta').forEach(b => { b.innerHTML = '<i class="fas ' + (has ? 'fa-ticket' : 'fa-envelope-open-text') + ' mr-2"></i>'; b.append(has ? 'MY ENTRY PASS' : 'RSVP NOW'); }); }
 
         function showForm() { form.classList.remove('hidden'); document.getElementById('rsvp-success').classList.add('hidden'); }
-        function showPass(p, justSent) {
+        function showPass(p, justPrepared) {
             form.classList.add('hidden');
             document.getElementById('rsvp-success').classList.remove('hidden');
-            document.getElementById('pass-email-note').classList.toggle('hidden', !justSent);
+            const whatsappLink = document.getElementById('pass-whatsapp-link');
+            const showWhatsApp = whatsappLink.dataset.passCode === p.code && whatsappLink.hasAttribute('href');
+            document.getElementById('pass-whatsapp').classList.toggle('hidden', !showWhatsApp);
             drawPass(document.getElementById('pass-cv'), p);
             renderCal(p);
-            if (justSent) petals(3000);
+            if (justPrepared) petals(3000);
         }
         let rsvpTrigger = null;
         function openRsvp() {
@@ -1347,26 +1351,33 @@
             const noteText = (company ? 'Company: ' + company + (f.note.value.trim() ? ' | ' : '') : '') + f.note.value.trim();
             const pass = { code: newCode(), name: f.name.value.trim(), guests: members.length + 1, idx, side, company };
             const veg = Math.min(+f.veg.value || 0, pass.guests);
+            const events = idx.map(i => {
+                const event = PASS_EVENTS[i];
+                return '• ' + event.day + ' · ' + event.name + ' · ' + event.venue;
+            });
+            const body = [
+                '*RSVP · Nadeem & Dariya’s wedding*',
+                '',
+                'Name: ' + pass.name,
+                'Phone: ' + f.phone.value.trim(),
+                'Guest of: ' + pass.side,
+                'Guests: ' + pass.guests,
+                'Vegetarian guests: ' + veg,
+                ...(members.length ? ['Accompanying guests: ' + members.map(m => m.name + (m.phone ? ' (' + m.phone + ')' : '')).join(', ')] : []),
+                '',
+                'Attending:',
+                ...events,
+                '',
+                'Entry pass code: ' + pass.code,
+                ...(noteText ? ['Note: ' + noteText] : [])
+            ].join('\n');
+            const whatsappLink = document.getElementById('pass-whatsapp-link');
+            whatsappLink.href = 'https://wa.me/' + RSVP_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(body);
+            whatsappLink.dataset.passCode = pass.code;
             storePass(pass);
-            const body = ['Name: ' + pass.name, 'Phone: ' + f.phone.value.trim(), 'Guest of: ' + pass.side,
-                'Events: ' + idx.map(i => PASS_EVENTS[i].day + ' ' + PASS_EVENTS[i].name).join('; '), 'Guests: ' + pass.guests, 'Vegetarians: ' + veg,
-                'Family members: ' + (members.length ? members.map(m => m.name + (m.phone ? ' (' + m.phone + ')' : '')).join('; ') : 'none'),
-                'Entry pass code: ' + pass.code, 'Note: ' + noteText].join('\n');
             showPass(pass, true);
             updateCtas();
-            const emailRsvp = () => {
-            location.href = 'mailto:' + RSVP_EMAIL + '?subject=' + encodeURIComponent('RSVP - Nadeem & Dariya Wedding - ' + pass.code) + '&body=' + encodeURIComponent(body);
-            };
-            if (!SUPABASE_URL) return emailRsvp();
-            const note = document.getElementById('pass-email-note');
-            note.textContent = 'Sending your RSVP...';
-            fetch(SUPABASE_URL + '/rest/v1/rpc/submit_rsvp', {
-                method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-                body: JSON.stringify({ p_code: pass.code, p_name: pass.name, p_phone: f.phone.value.trim(), p_side: pass.side,
-                    p_events: pass.idx.map(i => i + 1), p_guests: pass.guests, p_note: noteText, p_members: members, p_veg: veg }) })
-                .then(r => r.ok ? r.json() : Promise.reject(r.status))
-                .then(j => { if (!j || !j.ok) throw new Error('rejected'); note.textContent = 'Your RSVP has been received. Please save your entry pass below.'; })
-                .catch(() => { note.textContent = 'We could not reach the server, so your email app is opening instead. Please press Send.'; emailRsvp(); });
+            whatsappLink.click();
         }
 
         // Entry pass drawn on a canvas so it can be saved as an image and shown at the entrance
