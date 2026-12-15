@@ -394,10 +394,154 @@
     </style>
 
     
+
+    <style id="wedding-motion-and-layout">
+        #intro[hidden], #intro [hidden] { display:none!important; }
+        #intro { background:radial-gradient(ellipse at 50% 38%,#1a8c91 0%,#08545e 68%,#073f46 100%); transition:opacity .2s ease; }
+        #intro.intro-exit { opacity:0; pointer-events:none; }
+        #intro .geo { opacity:.055; }
+        #intro #skip-intro { z-index:5; top:max(16px,env(safe-area-inset-top)); right:16px; color:#fff0c7; letter-spacing:.07em; min-height:44px; padding:10px 14px; border:1px solid rgba(234,203,139,.35); border-radius:99px; }
+        #intro .env-wrap { padding:18px 0; }
+        #intro .env { width:min(80vw,340px); }
+        #intro .env-back { background:#096670; border:1px solid #f5d48f; box-shadow:0 18px 42px rgba(3,30,34,.28); }
+        #intro .env-front { background:linear-gradient(154deg,#1c9a98,#086873); }
+        #intro .env-flap { background:linear-gradient(180deg,#1da8a5,#0b7780); transition:transform .32s ease,z-index 0s .16s; }
+        #intro .env-paper { transition:transform .32s ease .1s; }
+        #intro .seal { animation:sealCue .65s ease-out 1; }
+        @keyframes sealCue { 0%{transform:scale(.9);opacity:.6} 100%{transform:scale(1);opacity:1} }
+        #intro .stage { transition:opacity .18s ease, transform .24s ease; }
+        #intro .intro-open-button { margin:45px auto 0; display:flex; justify-content:center; align-items:center; gap:18px; padding:13px 22px; border-radius:99px; min-height:48px; font-weight:700; font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-size:12px; letter-spacing:.09em; }
+        #intro #scratch-card { width:min(89vw,360px)!important; }
+        #intro #scratch-card .arch { border-radius:42% 42% 20px 20px / 18% 18% 20px 20px; background:#084b53; padding:28px 22px 24px; box-shadow:0 14px 35px rgba(0,0,0,.17); }
+        #intro #scratch-card .font-script { font-size:clamp(2.7rem,10vw,3.6rem); line-height:1.12; }
+        #intro #scratch-card .h-28 { height:100px; }
+        #scratch-cv { transition:opacity .18s ease; }
+        #intro #reveal-link { min-height:44px; color:#ffedc8; }
+        #intro #enter-btn { min-height:46px; }
+        .hero-card { max-width:760px; padding:32px 30px 24px; }
+        .hero-card .hs-drop { width:58px; height:58px; margin-bottom:6px; }
+        .hero-card .font-arabic { font-size:clamp(1.6rem,3.3vw,2.65rem); }
+        .hero-card h1 { margin:5px 0; }
+        .hero-card .names { font-size:clamp(3.2rem,7vw,5.1rem); }
+        .hero-card .font-light { margin:10px auto 14px; }
+        .hero-card .divider { margin:5px auto; }
+        .hero-actions { margin-top:20px; }
+        .hero-enter .hero-card { animation:cardArrive .48s cubic-bezier(.2,.75,.25,1) both!important; }
+        .hero-enter .hero-card .names { animation:nameArrive .55s cubic-bezier(.2,.75,.25,1) both!important; }
+        .hero-enter .hero-card .names:last-child { animation-delay:.09s!important; }
+        .hero-enter .lanterns { animation:lanternArrive .7s ease-out both!important; }
+        .hero-enter .hero-actions,.hero-enter .celebration-glance { animation:cardArrive .4s ease-out .07s both!important; }
+        @keyframes cardArrive { from { opacity:.55;transform:translateY(12px) scale(.991); } to{opacity:1;transform:none} }
+        @keyframes nameArrive { from{opacity:.45;transform:translateY(8px)} to{opacity:1;transform:none} }
+        @keyframes lanternArrive { from{opacity:.2;transform:translateY(-12px)}to{opacity:1;transform:none} }
+        @keyframes sectionArrive { from{transform:translateY(7px);opacity:.8}to{transform:none;opacity:1} }
+        .reveal.soft-arrive { animation:sectionArrive .28s ease-out!important; }
+        .celebration-glance { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; max-width:760px; margin:24px 0 0; gap:9px; }
+        .celebration-glance button { border:1px solid rgba(234,203,139,.35); border-radius:14px; background:linear-gradient(135deg,rgba(232,204,150,.10),rgba(5,56,64,.18)); display:flex; align-items:center; justify-content:space-between; text-align:left; padding:13px 12px; gap:9px; min-height:66px; }
+        .celebration-glance button:hover { background:rgba(234,203,139,.15); }
+        .celebration-glance button > i { color:#eacb8b; width:26px; font-size:21px; flex:none; text-align:center; }
+        .celebration-glance button > span:nth-child(2) { display:flex; flex-direction:column; flex:1; gap:4px; min-width:0; }
+        .celebration-glance small { color:#f3d7a4; font-size:10px; letter-spacing:.055em; font-weight:600; }
+        .celebration-glance strong { color:#fff3df; font-size:13px; line-height:1.25; }
+        .glance-arrow { font-size:22px; color:#eacb8b; }
+        .hero-countdown { margin-top:18px; }
+        .hero-countdown [role="timer"] > div { border:0; background:transparent; padding:2px 5px; }
+        .hero-countdown [role="timer"] > div + div { border-left:1px solid rgba(234,203,139,.3); border-radius:0; }
+        .hero-countdown p { margin-bottom:8px; }
+        #tab-panel .tl > .glass { padding:14px 16px; }
+        #tab-panel .tl { --tw-space-y-reverse:0; }
+        #tab-panel .tl > :not([hidden]) ~ :not([hidden]) { margin-top:10px; }
+        .event-summary { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; min-width:0; }
+        .event-summary > span { font-variant-numeric:tabular-nums; color:#f0d29d; font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-size:12px; }
+        .event-summary h4 { line-height:1.4; margin:0; }
+        .event-meta { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+        .event-place { margin:0; }
+        .event-meta .ev-more { margin:5px 0 0; }
+        .open .event-meta .ev-more i { transform:rotate(180deg); }
+        .guest-essentials { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:24px 0 16px; }
+        .guest-essentials > div { display:flex; align-items:center; gap:12px; border:1px solid rgba(234,203,139,.3); padding:15px; border-radius:12px; background:#0c555e; }
+        .guest-essentials i { color:#eacb8b; font-size:22px; width:24px; text-align:center; flex:none; }
+        .guest-essentials span { display:flex; flex-direction:column; gap:4px; }
+        .guest-essentials strong { color:#fff3df; font-size:14px; }
+        .guest-essentials small { color:#e4d8bd; font-size:12px; line-height:1.35; }
+        .guide-full { padding:0 18px; border:1px solid rgba(234,203,139,.30); border-radius:13px; background:#0b5159; }
+        .guide-full summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:18px 0; min-height:50px; color:#f4d9a1; font-weight:650; font-size:14px; }
+        .guide-full summary::-webkit-details-marker { display:none; }
+        .guide-full[open] summary { border-bottom:1px solid rgba(234,203,139,.22); }
+        .guide-full[open] summary i { transform:rotate(180deg); }
+        .guide-full[open] { padding-bottom:20px; }
+        @media (max-width:767px) {
+            .hero-card { padding:23px 15px 18px; }
+            .hero-card .hs-drop { width:42px; height:42px; }
+            .hero-card .names { font-size:clamp(2.8rem,11.7vw,4rem); }
+            .hero-card .font-arabic { font-size:clamp(1.5rem,5.5vw,1.9rem); }
+            .hero-card .font-light { margin:8px auto 12px; font-size:13px; }
+            .hero-card .font-cinzel.uppercase { letter-spacing:.09em; }
+            .celebration-glance { gap:6px; margin-top:17px; }
+            .celebration-glance button { flex-direction:column; justify-content:flex-start; align-items:center; text-align:center; padding:9px 4px; min-height:92px; gap:6px; border-radius:10px; }
+            .celebration-glance button > i { font-size:19px; }
+            .celebration-glance button > span:nth-child(2) { align-items:center; gap:3px; }
+            .celebration-glance small { font-size:9px; letter-spacing:0; }
+            .celebration-glance strong { font-size:11px; }
+            .glance-arrow { display:none; }
+            #tab-panel .tl > .glass { padding:11px 12px; }
+            .event-summary { gap:3px; flex-direction:column; align-items:flex-start; }
+            #tab-panel h4 { font-size:15px; }
+            .event-summary > span { font-size:11px; }
+            .guest-essentials { grid-template-columns:1fr; gap:7px; margin-top:16px; }
+            .guest-essentials > div { padding:11px 13px; }
+            .guest-essentials span { gap:2px; }
+            .guide-full { padding:0 12px; }
+            .guide-full summary { font-size:13px; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            #intro,.hero-enter .hero-card,.hero-enter .hero-card .names,.hero-enter .lanterns,.hero-enter .hero-actions,.hero-enter .celebration-glance,.reveal.soft-arrive { animation:none!important; transition:none!important; opacity:1;transform:none; }
+        }
+    </style>
 </head>
 <body class="selection:bg-gold-500 selection:text-emerald-950">
     <div id="scroll-progress" aria-hidden="true"></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs> <linearGradient id="a-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffcf4d"/><stop offset="1" stop-color="#d99a12"/></linearGradient> <radialGradient id="a-vane" cx=".5" cy=".38" r=".62"><stop offset="0" stop-color="#49c98f"/><stop offset=".55" stop-color="#169c8f" stop-opacity=".85"/><stop offset="1" stop-color="#0d7f86" stop-opacity="0"/></radialGradient> <radialGradient id="a-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffc94d" stop-opacity=".35"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient> <radialGradient id="a-rosegrad" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ff8fb8"/><stop offset="1" stop-color="#c2185b"/></radialGradient> </defs> <symbol id="a-feather" viewBox="0 0 60 200"> <path d="M30 6 C60 30 58 100 30 160 C2 100 0 30 30 6Z" fill="url(#a-vane)"/> <g stroke="#9cf0d2" stroke-opacity=".75" stroke-width=".8" fill="none"><path d="M30 30 Q25.9 26 21.8 18"/><path d="M30 30 Q34.1 26 38.2 18"/><path d="M30 33 Q25.2 29 20.3 21"/><path d="M30 33 Q34.8 29 39.7 21"/><path d="M30 36 Q24.5 32 18.9 24"/><path d="M30 36 Q35.5 32 41.1 24"/><path d="M30 39 Q23.8 35 17.7 27"/><path d="M30 39 Q36.2 35 42.3 27"/><path d="M30 42 Q23.2 38 16.5 30"/><path d="M30 42 Q36.8 38 43.5 30"/><path d="M30 45 Q22.7 41 15.4 33"/><path d="M30 45 Q37.3 41 44.6 33"/><path d="M30 48 Q22.2 44 14.4 36"/><path d="M30 48 Q37.8 44 45.6 36"/><path d="M30 51 Q21.7 47 13.5 39"/><path d="M30 51 Q38.3 47 46.5 39"/><path d="M30 54 Q21.3 50 12.7 42"/><path d="M30 54 Q38.7 50 47.3 42"/><path d="M30 57 Q21 53 11.9 45"/><path d="M30 57 Q39 53 48.1 45"/><path d="M30 60 Q20.6 56 11.3 48"/><path d="M30 60 Q39.4 56 48.7 48"/><path d="M30 63 Q20.3 59 10.7 51"/><path d="M30 63 Q39.7 59 49.3 51"/><path d="M30 66 Q20.1 62 10.2 54"/><path d="M30 66 Q39.9 62 49.8 54"/><path d="M30 69 Q19.9 65 9.7 57"/><path d="M30 69 Q40.1 65 50.3 57"/><path d="M30 72 Q19.7 68 9.4 60"/><path d="M30 72 Q40.3 68 50.6 60"/><path d="M30 75 Q19.6 71 9.1 63"/><path d="M30 75 Q40.4 71 50.9 63"/><path d="M30 78 Q19.5 74 8.9 66"/><path d="M30 78 Q40.5 74 51.1 66"/><path d="M30 81 Q19.4 77 8.8 69"/><path d="M30 81 Q40.6 77 51.2 69"/><path d="M30 84 Q19.4 80 8.7 72"/><path d="M30 84 Q40.6 80 51.3 72"/><path d="M30 87 Q19.4 83 8.7 75"/><path d="M30 87 Q40.6 83 51.3 75"/><path d="M30 90 Q19.4 86 8.8 78"/><path d="M30 90 Q40.6 86 51.2 78"/><path d="M30 93 Q19.5 89 9 81"/><path d="M30 93 Q40.5 89 51 81"/><path d="M30 96 Q19.6 92 9.2 84"/><path d="M30 96 Q40.4 92 50.8 84"/><path d="M30 99 Q19.8 95 9.5 87"/><path d="M30 99 Q40.2 95 50.5 87"/><path d="M30 102 Q19.9 98 9.9 90"/><path d="M30 102 Q40.1 98 50.1 90"/><path d="M30 105 Q20.1 101 10.3 93"/><path d="M30 105 Q39.9 101 49.7 93"/><path d="M30 108 Q20.4 104 10.7 96"/><path d="M30 108 Q39.6 104 49.3 96"/><path d="M30 111 Q20.6 107 11.3 99"/><path d="M30 111 Q39.4 107 48.7 99"/><path d="M30 114 Q20.9 110 11.8 102"/><path d="M30 114 Q39.1 110 48.2 102"/><path d="M30 117 Q21.2 113 12.5 105"/><path d="M30 117 Q38.8 113 47.5 105"/><path d="M30 120 Q21.6 116 13.1 108"/><path d="M30 120 Q38.4 116 46.9 108"/><path d="M30 123 Q21.9 119 13.9 111"/><path d="M30 123 Q38.1 119 46.1 111"/><path d="M30 126 Q22.3 122 14.6 114"/><path d="M30 126 Q37.7 122 45.4 114"/><path d="M30 129 Q22.7 125 15.5 117"/><path d="M30 129 Q37.3 125 44.5 117"/><path d="M30 132 Q23.2 128 16.3 120"/><path d="M30 132 Q36.8 128 43.7 120"/><path d="M30 135 Q23.6 131 17.2 123"/><path d="M30 135 Q36.4 131 42.8 123"/><path d="M30 138 Q24.1 134 18.1 126"/><path d="M30 138 Q35.9 134 41.9 126"/><path d="M30 141 Q24.5 137 19.1 129"/><path d="M30 141 Q35.5 137 40.9 129"/><path d="M30 144 Q25 140 20.1 132"/><path d="M30 144 Q35 140 39.9 132"/><path d="M30 147 Q25.6 143 21.1 135"/><path d="M30 147 Q34.4 143 38.9 135"/><path d="M30 150 Q26.1 146 22.2 138"/><path d="M30 150 Q33.9 146 37.8 138"/><path d="M30 153 Q26.6 149 23.3 141"/><path d="M30 153 Q33.4 149 36.7 141"/><path d="M30 156 Q27.2 152 24.4 144"/><path d="M30 156 Q32.8 152 35.6 144"/><path d="M30 159 Q27.8 155 25.6 147"/><path d="M30 159 Q32.2 155 34.4 147"/><path d="M30 162 Q28.4 158 26.8 150"/><path d="M30 162 Q31.6 158 33.2 150"/><path d="M30 165 Q29.1 161 28.2 153"/><path d="M30 165 Q30.9 161 31.8 153"/></g> <path d="M30 200 L30 30" stroke="#f3dc8f" stroke-width="1.4" stroke-linecap="round"/> <ellipse cx="30" cy="58" rx="17" ry="23" fill="#f5b82e"/> <ellipse cx="30" cy="60" rx="13.5" ry="18.5" fill="#2fae6e"/> <ellipse cx="30" cy="62" rx="9.5" ry="13.5" fill="#1d7fd1"/> <ellipse cx="30" cy="64" rx="5.5" ry="8" fill="#0d2b5c"/> <ellipse cx="27.5" cy="58" rx="1.8" ry="3" fill="#fff" fill-opacity=".55"/> </symbol> <symbol id="a-marigold" viewBox="-20 -20 40 40"> <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(0)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(20)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(40)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(60)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(80)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(100)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(120)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(140)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(160)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(180)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(200)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(220)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(240)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(260)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(280)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(300)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(320)"/><ellipse cx="0" cy="-11" rx="3.4" ry="7.5" fill="#f39c12" transform="rotate(340)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(12)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(37.7)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(63.4)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(89.1)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(114.9)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(140.6)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(166.3)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(192)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(217.7)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(243.4)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(269.1)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(294.9)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(320.6)"/><ellipse cx="0" cy="-7.5" rx="3" ry="6" fill="#f8b627" transform="rotate(346.3)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(6)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(42)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(78)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(114)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(150)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(186)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(222)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(258)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(294)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4.5" fill="#ffcf4d" transform="rotate(330)"/> <circle r="3" fill="#e8710a"/><circle r="1.2" fill="#a84a00"/> </symbol> <symbol id="a-rose" viewBox="-20 -20 40 40"> <g fill="url(#a-rosegrad)"><circle cx="0" cy="-7" r="9"/><circle cx="6.7" cy="-2.2" r="9"/><circle cx="4.1" cy="5.7" r="9"/><circle cx="-4.1" cy="5.7" r="9"/><circle cx="-6.7" cy="-2.2" r="9"/></g> <circle r="9" fill="#f06292"/> <path d="M0 -6 C6 -6 7 3 1 5 C-5 7 -8 -1 -3 -4 C1 -6 4 -1 1 1 C-1 2 -3 0 -1 -1" fill="none" stroke="#a3124a" stroke-width="1.3" stroke-linecap="round"/> </symbol> <symbol id="a-leaf" viewBox="0 0 40 16"> <path d="M0 8 Q18 -5 40 8 Q18 21 0 8Z" fill="#2fa36f"/><path d="M1 8 L38 8" stroke="#1d7a52" stroke-width=".8"/> </symbol> <symbol id="a-lantern" viewBox="0 0 40 92"> <circle cx="20" cy="46" r="26" fill="url(#a-glow)" class="a-flicker"/> <circle cx="20" cy="4" r="3" fill="none" stroke="#ffcf4d" stroke-width="1.6"/> <path d="M20 7 L20 11" stroke="#ffcf4d" stroke-width="1.6"/> <path d="M8 22 Q20 4 32 22Z" fill="url(#a-gold)"/> <rect x="5" y="22" width="30" height="4" rx="1" fill="url(#a-gold)"/> <path d="M7 26 L33 26 L37 50 L31 72 L9 72 L3 50Z" fill="#ffcf6b" fill-opacity=".28" stroke="#ffcf4d" stroke-width="1.4"/> <path d="M14 30 Q20 24 26 30 L27 62 L13 62Z" fill="#ffe7a0" fill-opacity=".85" class="a-flicker"/> <path d="M20 26 L20 72 M7 26 L13 62 M33 26 L27 62 M3 50 L37 50" stroke="#ffcf4d" stroke-width=".9" fill="none"/> <rect x="8" y="72" width="24" height="4" rx="1" fill="url(#a-gold)"/> <path d="M12 76 L28 76 L20 86Z" fill="url(#a-gold)"/><circle cx="20" cy="88.5" r="2.4" fill="url(#a-gold)"/> </symbol> <symbol id="a-crest" viewBox="-52 -52 104 104"> <g fill="url(#a-gold)"><circle cx="43" cy="0" r="6"/><circle cx="41.9" cy="9.6" r="6"/><circle cx="38.7" cy="18.7" r="6"/><circle cx="33.6" cy="26.8" r="6"/><circle cx="26.8" cy="33.6" r="6"/><circle cx="18.7" cy="38.7" r="6"/><circle cx="9.6" cy="41.9" r="6"/><circle cx="0" cy="43" r="6"/><circle cx="-9.6" cy="41.9" r="6"/><circle cx="-18.7" cy="38.7" r="6"/><circle cx="-26.8" cy="33.6" r="6"/><circle cx="-33.6" cy="26.8" r="6"/><circle cx="-38.7" cy="18.7" r="6"/><circle cx="-41.9" cy="9.6" r="6"/><circle cx="-43" cy="0" r="6"/><circle cx="-41.9" cy="-9.6" r="6"/><circle cx="-38.7" cy="-18.7" r="6"/><circle cx="-33.6" cy="-26.8" r="6"/><circle cx="-26.8" cy="-33.6" r="6"/><circle cx="-18.7" cy="-38.7" r="6"/><circle cx="-9.6" cy="-41.9" r="6"/><circle cx="-0" cy="-43" r="6"/><circle cx="9.6" cy="-41.9" r="6"/><circle cx="18.7" cy="-38.7" r="6"/><circle cx="26.8" cy="-33.6" r="6"/><circle cx="33.6" cy="-26.8" r="6"/><circle cx="38.7" cy="-18.7" r="6"/><circle cx="41.9" cy="-9.6" r="6"/><circle r="43"/></g> <circle r="36" fill="#0b7d86" stroke="#fff3c4" stroke-width="1.2"/> <circle r="31.5" fill="none" stroke="#ffcf4d" stroke-width=".8" stroke-dasharray="1.5 2.5"/> <path d="M-4 -22 a6 6 0 1 0 6 7 a4.6 4.6 0 1 1 -6 -7Z" fill="#ffcf4d"/> <text x="0" y="12" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="27" fill="#fff0b8">N&amp;D</text> <use href="#a-leaf" x="-17" y="17" width="16" height="6.4" transform="rotate(-12 -9 20)"/> <g transform="translate(17 20) scale(-1 1) rotate(-12)"><use href="#a-leaf" x="0" y="-3.2" width="16" height="6.4"/></g> </symbol> <symbol id="a-divider" viewBox="0 0 240 32"> <path d="M8 16 H86 M154 16 H232" stroke="#ffcf4d" stroke-width="1"/> <circle cx="8" cy="16" r="1.6" fill="#ffcf4d"/><circle cx="232" cy="16" r="1.6" fill="#ffcf4d"/> <use href="#a-leaf" x="84" y="9" width="24" height="9.6" transform="rotate(-14 96 14)"/> <g transform="translate(156 14) scale(-1 1) rotate(-14)"><use href="#a-leaf" x="0" y="-4.8" width="24" height="9.6"/></g> <use href="#a-leaf" x="88" y="16" width="20" height="8" transform="rotate(18 98 20)"/> <g transform="translate(152 20) scale(-1 1) rotate(18)"><use href="#a-leaf" x="0" y="-4" width="20" height="8"/></g> <use href="#a-rose" x="99" y="6" width="20" height="20"/> <use href="#a-rose" x="121" y="6" width="20" height="20"/> <use href="#a-marigold" x="106" y="2" width="28" height="28"/> </symbol> <symbol id="a-cluster" viewBox="0 0 240 210"> <g transform="translate(30 205) rotate(18) scale(0.95)"><use href="#a-feather" x="-30" y="-200" width="60" height="200"/></g> <g transform="translate(30 205) rotate(44) scale(0.85)"><use href="#a-feather" x="-30" y="-200" width="60" height="200"/></g> <g transform="translate(30 205) rotate(68) scale(0.72)"><use href="#a-feather" x="-30" y="-200" width="60" height="200"/></g> <g transform="translate(40 195) rotate(30) scale(1.6)"><use href="#a-leaf" x="-20" y="-16" width="40" height="16"/></g> <g transform="translate(56 196) rotate(70) scale(1.5)"><use href="#a-leaf" x="-20" y="-16" width="40" height="16"/></g> <g transform="translate(30 190) rotate(-12) scale(1.4)"><use href="#a-leaf" x="-20" y="-16" width="40" height="16"/></g> <use href="#a-marigold" x="18" y="150" width="50" height="50"/> <use href="#a-rose" x="54" y="164" width="42" height="42"/> <use href="#a-marigold" x="88" y="176" width="32" height="32"/> <use href="#a-rose" x="0" y="176" width="30" height="30"/> </symbol> </svg>
+
+    <!-- Envelope intro -->
+    <div id="intro" hidden class="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-[radial-gradient(ellipse_at_center,#17b3ae,#0a7480_75%)]" role="dialog" aria-modal="true" aria-label="Wedding invitation">
+        <div class="absolute inset-0 opacity-[.12] geo pointer-events-none"></div>
+        <button type="button" id="skip-intro" class="absolute top-4 right-4 font-cinzel text-[11px] tracking-[.25em] text-gold-400/80 hover:text-gold-300 px-3 py-2">SKIP TO INVITATION</button>
+        <div class="relative grid place-items-center w-full">
+            <div class="stage env-wrap text-center">
+                <p class="font-cinzel text-gold-400 tracking-[.3em] text-[11px] sm:text-xs mb-14">A WEDDING INVITATION FOR YOU</p>
+                <div class="env mx-auto" id="env">
+                    <div class="env-back"></div>
+                    <div class="env-paper"><svg class="art w-16 h-16" viewBox="0 0 104 104" aria-hidden="true"><use href="#a-crest"/></svg></div>
+                    <div class="env-front"></div>
+                    <svg class="env-flora l" viewBox="0 0 240 210" aria-hidden="true"><use href="#a-cluster"/></svg>
+                    <svg class="env-flora r" viewBox="0 0 240 210" aria-hidden="true"><use href="#a-cluster"/></svg>
+                    <div class="env-flap"></div>
+                    <button type="button" class="seal" id="seal" aria-label="Open the envelope"><svg class="art w-full h-full" viewBox="0 0 104 104" aria-hidden="true"><use href="#a-crest"/></svg></button>
+                </div>
+                <button type="button" id="open-envelope" class="btn-gold intro-open-button">OPEN INVITATION <span aria-hidden="true">→</span></button>
+            </div>
+
+            <div class="stage text-center" id="scratch-card" inert style="width:min(90vw,24rem)">
+                <div class="arch px-6 pt-10 pb-8 bg-emerald-900/70">
+                    <svg class="art w-12 h-12 mx-auto mb-3" viewBox="0 0 104 104" aria-hidden="true"><use href="#a-crest"/></svg>
+                    <p class="font-arabic text-2xl gold-text" dir="rtl" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+                    <p class="font-script text-4xl sm:text-5xl gold-text mt-3">Nadeem &amp; Dariya</p>
+                    <p class="text-xs text-ivory-200/80 tracking-wide mt-2">request the honour of your presence at their wedding</p>
+                    <div class="relative h-28 mt-6 rounded-xl overflow-hidden border border-gold-500/50">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center bg-emerald-950">
+                            <span class="font-cinzel text-xl sm:text-2xl font-bold gold-text tracking-wider">JANUARY 20 · 21</span>
+                            <span class="font-cinzel text-[11px] tracking-[.3em] text-gold-400 mt-1">2027 · VINTAGE FARMS</span>
+                        </div>
+                        <canvas id="scratch-cv" class="absolute inset-0 w-full h-full cursor-pointer" aria-label="Scratch to reveal the date"></canvas>
+                    </div>
+                    <p id="scratch-hint" class="font-cinzel text-[11px] tracking-[.25em] text-gold-400 mt-4">SCRATCH TO REVEAL THE DATE</p>
+                    <button type="button" id="reveal-link" class="text-[11px] text-ivory-200/50 underline mt-2">Reveal date instead</button>
+                    <button type="button" id="enter-btn" class="btn-gold hidden w-full mt-5 py-3 rounded-full font-cinzel text-xs font-bold tracking-widest glow"><i class="fas fa-envelope-open mr-2"></i>OPEN INVITATION</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <audio id="bg-music" loop preload="none">
         <!-- Placeholder soft instrumental. Replace with a local shehnai/flute .mp3 for reliability. -->
@@ -454,7 +598,7 @@
                 </h1>
 
                 <p class="hs max-w-md mx-auto text-ivory-200/80 text-sm sm:text-base font-light tracking-wide my-6" style="--d:2.5s">
-                    Together with their families, request the honour of your presence at their wedding.
+                    Together with their families, invite you to celebrate their wedding.
                 </p>
 
                 <div style="--d:2.65s" class="hs inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 px-5 py-2 rounded-full glass text-gold-300 font-cinzel text-[11px] sm:text-sm tracking-widest">
@@ -468,7 +612,12 @@
                 <a href="#itinerary" class="glass glow-hover px-6 py-3 rounded-full text-gold-300 font-cinzel text-xs font-bold tracking-widest hover:bg-gold-500 hover:text-emerald-950"><i class="fas fa-scroll mr-2"></i>VIEW PROGRAMME</a>
                 <button onclick="openRsvp()" class="rsvp-cta btn-gold px-6 py-3 rounded-full font-cinzel text-xs font-bold tracking-widest glow"><i class="fas fa-envelope-open-text mr-2"></i>RSVP NOW</button>
             </div>
-            <p class="hs relative mt-5 max-w-sm text-[11px] sm:text-xs text-gold-300/90 font-cinzel tracking-[.15em] leading-relaxed" style="--d:3.25s"><i class="fas fa-bell mr-1.5"></i>KINDLY RSVP BY 15 DECEMBER 2026<br><i class="fas fa-ticket mr-1.5"></i>PRESENT YOUR ENTRY PASS AT THE ENTRANCE</p>
+            <p class="hs relative mt-5 max-w-sm text-[11px] sm:text-xs text-gold-300/90 font-cinzel tracking-[.15em] leading-relaxed" style="--d:3.25s"><i class="fas fa-bell mr-1.5"></i>KINDLY RSVP BY 15 DECEMBER 2026</p>
+            <div class="celebration-glance" aria-label="Wedding at a glance">
+                <button type="button" data-day="day1" aria-label="View Day 1, Haldi and Mehendi"><i class="fas fa-sun" aria-hidden="true"></i><span><small>20 JAN · 4:45 PM</small><strong>Haldi &amp; Mehendi</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
+                <button type="button" data-day="day2" aria-label="View Day 2, Nikah"><i class="fas fa-mosque" aria-hidden="true"></i><span><small>21 JAN · 10:00 AM</small><strong>Nikah</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
+                <button type="button" data-day="day2" aria-label="View Day 2, Reception"><i class="fas fa-star" aria-hidden="true"></i><span><small>21 JAN · 6:30 PM</small><strong>Reception / Walima</strong></span><span class="glance-arrow" aria-hidden="true">›</span></button>
+            </div>
             <div class="hero-countdown hs relative my-8 w-full max-w-lg px-2" style="--d:2.95s">
                 <p class="font-cinzel text-[10px] sm:text-xs tracking-[.2em] text-gold-400/80 mb-4 uppercase">Counting down to the celebration</p>
                 <div class="grid grid-cols-4 gap-2 sm:gap-4" role="timer" aria-live="off">
@@ -528,8 +677,14 @@
                     <p class="font-cinzel text-xs tracking-[.3em] text-gold-400 uppercase mb-2">Guest Guidelines</p>
                     <span class="sec-ic" aria-hidden="true"><i class="fas fa-circle-info"></i></span><h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-text">Good to Know</h2>
                     <svg class="divider art" viewBox="0 0 240 32" aria-hidden="true"><use href="#a-divider"/></svg>
-                    <p class="text-sm text-ivory-200/70 mt-4 max-w-xl mx-auto">A few things that help both days run smoothly. Please share them with everyone in your family who is coming.</p>
+                    <p class="text-sm text-ivory-200/70 mt-4 max-w-xl mx-auto">Essential information for all guests.</p>
                 </div>
+                <div class="guest-essentials" aria-label="Essential guest information">
+                    <div><i class="fas fa-ticket" aria-hidden="true"></i><span><strong>Entry pass</strong><small>Present at the entrance</small></span></div>
+                    <div><i class="fas fa-clock" aria-hidden="true"></i><span><strong>Nikah arrival</strong><small>21 January · 9:30 AM</small></span></div>
+                    <div><i class="fas fa-bed" aria-hidden="true"></i><span><strong>Overnight stay</strong><small>By family arrangement</small></span></div>
+                </div>
+                <details class="guide-full"><summary>Full Guest Guide &amp; Family Contacts <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
                 <div id="contacts" class="grid md:grid-cols-2 gap-4 mt-8 reveal stagger">
                     <div class="glass-deep rounded-2xl p-5">
                         <p class="font-cinzel text-xs tracking-[.25em] text-gold-400 mb-2">GROOM'S SIDE</p>
@@ -624,6 +779,7 @@
                         <div><h4 class="font-cinzel font-bold text-gold-300 text-sm">Harmony &amp; respect</h4><p class="text-xs sm:text-sm text-ivory-200/80 leading-relaxed mt-1">This is a celebration of two families becoming one. Please be patient and kind, and raise any concern quietly with your family coordinator, not in front of guests.</p></div>
                     </div>
                 </div>
+                </details>
             </div>
         </section>
 
@@ -794,8 +950,18 @@
         const STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // Content is available immediately, including on slower mobile devices.
+        const sectionMotion = !STILL && 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('soft-arrive');
+                sectionMotion.unobserve(entry.target);
+            });
+        }, {threshold:.15}) : null;
         function watch(root) {
-            root.querySelectorAll('.reveal').forEach(n => n.classList.add('in', 'done'));
+            root.querySelectorAll('.reveal').forEach(n => {
+                n.classList.add('in', 'done');
+                if (sectionMotion && n.matches('section > .reveal, section > div > .reveal, #tab-panel, #venue-grid > div')) sectionMotion.observe(n);
+            });
         }
 
         // Each function's colour in the itinerary (see the colour key above the timeline)
@@ -830,16 +996,16 @@
                 const item = el('div', 'relative glass rounded-xl p-5 glow-hover reveal from-l');
                 const dot = el('span', 'tl-dot absolute -left-[3.05rem] top-5 w-9 h-9 rounded-full bg-emerald-950 border border-gold-500/50 flex items-center justify-center text-gold-400 text-sm');
                 dot.innerHTML = '<i class="fas ' + ev.icon + '"></i>';
-                const row = el('div', 'flex flex-wrap justify-between items-baseline gap-x-4 gap-y-1');
+                const row = el('div', 'event-summary');
                 const tm = el('span', 'font-cinzel text-xs tracking-wider text-gold-400 whitespace-nowrap'); tm.innerHTML = '<i class="far fa-clock mr-1.5"></i>'; tm.append(ev.time);
-                row.append(el('h4', 'font-cinzel font-bold text-lg text-gold-300', ev.name), tm);
+                row.append(tm, el('h4', 'font-cinzel font-bold text-lg text-gold-300', ev.name));
                 const tone = TONES[ev.tone];
                 if (tone) { item.style.borderLeft = '3px solid ' + tone; dot.style.borderColor = tone; dot.style.color = tone; dot.style.boxShadow = '0 0 14px ' + tone + '80'; }
-                const pl = el('p', 'text-xs text-ivory-200/70 mt-1'); pl.innerHTML = '<i class="fas fa-location-dot text-gold-400/80 mr-1.5"></i>'; pl.append(ev.place);
+                const pl = el('p', 'event-place text-xs text-ivory-200/70 mt-1'); pl.innerHTML = '<i class="fas fa-location-dot text-gold-400/80 mr-1.5"></i>'; pl.append(ev.place);
                 const desc = el('p', 'ev-desc text-xs sm:text-sm text-ivory-200/80 leading-relaxed mt-2', ev.desc);
                 const more = el('button', 'ev-more'); more.type = 'button'; more.setAttribute('aria-expanded', 'false'); more.innerHTML = '<span>Details</span><i class="fas fa-chevron-down"></i>';
                 more.addEventListener('click', e => { e.stopPropagation(); const o = item.classList.toggle('open'); more.setAttribute('aria-expanded', o); more.firstChild.textContent = o ? 'Hide details' : 'Details'; });
-                item.append(dot, row, pl, desc, more);
+                const top = el('div', 'event-top'); const meta = el('div', 'event-meta'); meta.append(pl, more); top.append(row, meta); item.append(dot, top, desc);
                 list.append(item);
             });
             addPrayersUntil(24 * 60);
@@ -864,6 +1030,7 @@
         }
 
         const tabsEl = document.getElementById('tabs'), panel = document.getElementById('tab-panel');
+        document.querySelectorAll('.celebration-glance button').forEach(b => b.addEventListener('click', () => goDay(b.dataset.day)));
         function goDay(id) {
             switchTab(id);
             const y = tabsEl.getBoundingClientRect().top + window.scrollY - document.getElementById('topnav').offsetHeight - 16;
@@ -1196,6 +1363,100 @@
         }
         updateCtas();
 
+
+        // A brief, optional envelope and scratch-card experience for first-time visitors.
+        (function () {
+            const intro = document.getElementById('intro');
+            const env = document.getElementById('env');
+            const cv = document.getElementById('scratch-cv');
+            const card = document.getElementById('scratch-card');
+            const envelopeStage = intro.querySelector('.env-wrap');
+            const enter = document.getElementById('enter-btn');
+            const revealLink = document.getElementById('reveal-link');
+            const background = [...document.querySelectorAll('body > main, body > nav, body > footer, #music-toggle, #liveBar')];
+            const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let seen = false;
+            try { seen = !!sessionStorage.getItem('nd27-intro-v3'); } catch (e) {}
+            if (seen || location.hash || reduced) { intro.remove(); document.body.classList.add('hero-enter'); return; }
+            let stage = 0, active = true, revealed = false, dragging = false, last, ctx, width, height, ratio, lastCheck = 0;
+            intro.hidden = false;
+            background.forEach(n => n.inert = true);
+            document.body.style.overflow = 'hidden';
+            document.getElementById('seal').focus({preventScroll:true});
+            function finish() {
+                if (!active) return;
+                active = false;
+                try { sessionStorage.setItem('nd27-intro-v3', '1'); } catch (e) {}
+                background.forEach(n => n.inert = false);
+                document.body.style.overflow = '';
+                document.body.classList.add('hero-enter');
+                intro.classList.add('intro-exit');
+                intro.inert = true;
+                document.querySelector('#topnav .rsvp-cta').focus({preventScroll:true});
+                setTimeout(() => { intro.remove(); if (typeof renderLive === 'function') renderLive(); }, 220);
+                document.removeEventListener('keydown', onKey);
+            }
+            function onKey(e) {
+                if (e.key === 'Escape') { e.preventDefault(); finish(); return; }
+                if (e.key !== 'Tab') return;
+                const buttons = [...intro.querySelectorAll('button:not([disabled])')].filter(n => !n.closest('[inert]') && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+                const first = buttons[0], last = buttons[buttons.length-1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+            function foil() {
+                const r = cv.getBoundingClientRect();
+                ratio = Math.min(devicePixelRatio || 1, 1.5);
+                width = cv.width = Math.max(1, Math.round(r.width * ratio));
+                height = cv.height = Math.max(1, Math.round(r.height * ratio));
+                ctx = cv.getContext('2d', {willReadFrequently:true});
+                if (!ctx) { reveal(); return; }
+                const g = ctx.createLinearGradient(0, 0, width, height);
+                g.addColorStop(0,'#fff0b8'); g.addColorStop(.5,'#e5bf75'); g.addColorStop(1,'#c99a4d');
+                ctx.fillStyle = g; ctx.fillRect(0,0,width,height);
+                ctx.strokeStyle = 'rgba(112,80,27,.2)';
+                for(let x=-height; x<width; x+=18*ratio) { ctx.beginPath(); ctx.moveTo(x,height); ctx.lineTo(x+height,0); ctx.stroke(); }
+                ctx.fillStyle='#163b3d'; ctx.font='600 '+13*ratio+'px system-ui, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+                ctx.fillText('SCRATCH HERE',width/2,height/2);
+            }
+            function reveal() {
+                if (revealed || !active) return;
+                revealed = true; cv.classList.add('gone'); revealLink.hidden = true;
+                document.getElementById('scratch-hint').textContent = '20–21 JANUARY 2027';
+                enter.classList.remove('hidden'); enter.focus({preventScroll:true});
+            }
+            function open() {
+                if (!active || stage !== 0) return;
+                stage = 1; env.classList.add('open'); envelopeStage.inert = true;
+                setTimeout(() => {
+                    if (!active) return;
+                    stage = 2; intro.classList.add('stage2'); card.inert = false; foil(); revealLink.focus({preventScroll:true});
+                }, 350);
+            }
+            const point = e => { const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)*ratio,(e.clientY-r.top)*ratio]; };
+            function assess() {
+                if (!ctx || revealed) return;
+                const data = ctx.getImageData(0,0,width,height).data; let total=0, cleared=0;
+                for(let i=3;i<data.length;i+=4*67) { total++; if(data[i]<128) cleared++; }
+                if (cleared/total >= .24) reveal();
+            }
+            function stroke(a,b) {
+                if (!ctx || revealed) return;
+                ctx.globalCompositeOperation='destination-out'; ctx.lineCap=ctx.lineJoin='round'; ctx.lineWidth=45*ratio;
+                ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(b[0]+.01,b[1]+.01); ctx.stroke();
+                if(performance.now()-lastCheck>160){lastCheck=performance.now();assess();}
+            }
+            cv.addEventListener('pointerdown', e => { if (!ctx || revealed) return; dragging=true; cv.setPointerCapture(e.pointerId); last=point(e); stroke(last,last); });
+            cv.addEventListener('pointermove', e => { if(!dragging||revealed) return; const next=point(e); stroke(last,next); last=next; });
+            const stop = () => { dragging=false; assess(); };
+            cv.addEventListener('pointerup',stop); cv.addEventListener('pointercancel',stop);
+            document.getElementById('seal').addEventListener('click',open);
+            document.getElementById('open-envelope').addEventListener('click',open);
+            revealLink.addEventListener('click',reveal); enter.addEventListener('click',finish);
+            document.getElementById('skip-intro').addEventListener('click',finish);
+            document.addEventListener('keydown',onKey);
+        })();
+
         // ---------- Audio ----------
         let playing = false;
         function toggleAudio() {
@@ -1243,7 +1504,7 @@
             const fa = document.getElementById('footAlbum'); if (fa) { fa.hidden = !live.album; if (live.album) fa.firstElementChild.href = live.album; }
             let hiddenAt = 0; try { hiddenAt = +sessionStorage.getItem('nd-live-hide') || 0; } catch (e) {}
             
-            bar.hidden = !(nn || note || !alb.hidden) || Date.now() - hiddenAt < 10 * 60000;
+            bar.hidden = !!document.querySelector('#intro:not([hidden]):not(.intro-exit)') || !(nn || note || !alb.hidden) || Date.now() - hiddenAt < 10 * 60000;
         }
         function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
         function loadLive() {
@@ -1301,7 +1562,7 @@
     });
     const firstGrid = tiles[0] && tiles[0].parentElement;
     if (firstGrid) { const h = document.createElement('p'); h.className = 'gk-hint'; h.innerHTML = '<i class="fas fa-hand-pointer mr-1.5"></i>TAP A CARD TO READ MORE'; firstGrid.before(h); }
-    // Highlight the menu link for the section on screen
+    // Highlight the navigation link for the section on screen
     const links = [...document.querySelectorAll('#topnav a[href^="#"]')].filter(a => a.getAttribute('href').length > 1 && a.closest('.guest-nav'));
     if ('IntersectionObserver' in window && links.length) {
         const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('ux-on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
