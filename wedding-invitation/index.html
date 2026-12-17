@@ -1170,7 +1170,15 @@
                     <p class="text-sm font-semibold">Your RSVP is ready to review</p>
                     <ul id="rsvp-review-events"></ul>
                     <p class="text-xs text-ivory-200/80">Open WhatsApp and tap <strong>Send</strong> to complete your RSVP.</p>
-                    <a id="pass-whatsapp-link" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-bold"><i class="fab fa-whatsapp" aria-hidden="true"></i>Open WhatsApp</a>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <a id="pass-whatsapp-link" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-bold"><i class="fab fa-whatsapp" aria-hidden="true"></i>Open WhatsApp</a>
+                        <button id="copy-rsvp" type="button" class="glass inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-bold"><i class="far fa-copy" aria-hidden="true"></i>Copy RSVP</button>
+                    </div>
+                    <p id="copy-rsvp-status" class="text-xs text-ivory-200/80" role="status"></p>
+                    <div id="copy-rsvp-manual" class="hidden text-left">
+                        <label for="copy-rsvp-text" class="text-xs text-ivory-200/80">Select and copy this message, then paste it into your WhatsApp chat.</label>
+                        <textarea id="copy-rsvp-text" rows="5" class="gold-input w-full mt-2" readonly></textarea>
+                    </div>
                     <button id="rsvp-edit" type="button" class="hidden text-sm underline underline-offset-4">Edit selections</button>
                 </div>
                 <h4 class="font-cinzel text-xl font-bold gold-text">Your Entry Pass</h4>
@@ -1515,11 +1523,32 @@
             showForm();
             form.querySelector('input').focus();
         });
+        async function copyRsvp(message) {
+            const status = document.getElementById('copy-rsvp-status');
+            const manual = document.getElementById('copy-rsvp-manual');
+            const text = document.getElementById('copy-rsvp-text');
+            try {
+                await navigator.clipboard.writeText(message);
+                text.value = '';
+                manual.classList.add('hidden');
+                status.textContent = 'Copied. Paste your RSVP into WhatsApp and tap Send.';
+            } catch (e) {
+                status.textContent = '';
+                text.value = message;
+                manual.classList.remove('hidden');
+                text.focus();
+                text.select();
+            }
+        }
         function showPass(p, justPrepared) {
             form.classList.add('hidden');
             document.getElementById('rsvp-success').classList.remove('hidden');
             const whatsappLink = document.getElementById('pass-whatsapp-link');
             const draft = draftFor(p.code);
+            document.getElementById('copy-rsvp-status').textContent = '';
+            document.getElementById('copy-rsvp-manual').classList.add('hidden');
+            document.getElementById('copy-rsvp-text').value = '';
+            document.getElementById('copy-rsvp').onclick = draft ? () => copyRsvp(draft.body) : null;
             document.getElementById('pass-whatsapp').classList.toggle('hidden', !draft);
             if (draft) {
                 whatsappLink.href = 'https://wa.me/' + RSVP_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(draft.body);
