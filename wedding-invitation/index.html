@@ -690,6 +690,11 @@
         .vintage-photo-grid figcaption span { color:#ffe1a2; font-size:.75rem; }
         @media (max-width:570px) { .vintage-photo-grid { grid-template-columns:1fr; } }
     </style>
+    <style>
+        .venue-entrance { margin-top:10px; border:1px solid #ffe4aa85; border-radius:12px; }
+        .venue-entrance summary { min-height:44px; padding:10px 13px; cursor:pointer; color:#fff1c9; font-size:.85rem; font-weight:600; }
+        .venue-entrance img { display:block; width:min(calc(100% - 20px),18rem); height:auto; margin:0 auto 10px; border-radius:8px; }
+    </style>
 </head>
 <body class="selection:bg-gold-500 selection:text-emerald-950">
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -1201,7 +1206,7 @@
         ];
 
         const VENUES = [
-            { badge:'DAY 1 · 20 JANUARY', icon:'fa-leaf', name:'Greenwood Resort',
+            { badge:'DAY 1 · 20 JANUARY', icon:'fa-leaf', name:'Greenwood Resort', entrancePhoto:'greenwood-resort-entrance.webp',
               address:'Greenwood Resort, Tharalu Estate, Kanakapura Road, Bengaluru',
               query:'Greenwood Holidays Resort, Tharalu Estate, Kanakapura Road, Bengaluru',
               desc:'Tharalu Estate, off Kanakapura Road, Bengaluru.',
@@ -1346,6 +1351,19 @@
             const arrivals = el('ul', 'arrival-times');
             v.arrival.forEach(time => arrivals.append(el('li', '', time)));
             card.append(top, arrivals, a);
+            if (v.entrancePhoto) {
+                const entrance = el('details', 'venue-entrance');
+                const summary = el('summary', '', 'View entrance photo');
+                const image = el('img');
+                image.src = v.entrancePhoto;
+                image.alt = 'Green Wood Holidays sign and the walkway at the entrance to Greenwood Resort';
+                image.width = 864;
+                image.height = 1536;
+                image.loading = 'lazy';
+                image.decoding = 'async';
+                entrance.append(summary, image);
+                card.append(entrance);
+            }
             document.getElementById('venue-grid').append(card);
         });
 
