@@ -695,6 +695,31 @@
         .venue-entrance summary { min-height:44px; padding:10px 13px; cursor:pointer; color:#fff1c9; font-size:.85rem; font-weight:600; }
         .venue-entrance img { display:block; width:min(calc(100% - 20px),18rem); height:auto; margin:0 auto 10px; border-radius:8px; }
     </style>
+    <style>
+        @media (max-width:767px) {
+            /* Keep the full swing above the arch instead of layering it behind the card. */
+            #hero .lanterns {
+                position:relative; inset:auto; flex:0 0 72px;
+                width:min(100%,440px); height:72px; opacity:.94;
+            }
+            #hero .lantern { --w:1.16rem!important; }
+            #hero .lantern:nth-child(1) { left:8%!important; }
+            #hero .lantern:nth-child(2) { left:28%!important; }
+            #hero .lantern:nth-child(3) { right:8%!important; }
+            #hero .lantern:nth-child(4) { right:28%!important; }
+            #hero .lantern i { height:24px!important; }
+            #hero .lantern:nth-child(even) i { height:15px!important; }
+            #hero .hero-cover { padding-top:4px; }
+            #hero .hero-card .cluster { width:56px; bottom:3px; }
+            #hero .hero-card .cluster.l { left:2px; }
+            #hero .hero-card .cluster.r { right:2px; }
+        }
+        @media (max-width:570px) {
+            #hero .hero-card { padding-top:18px; padding-bottom:14px; }
+            #hero .hero-card .hs-drop { width:38px; height:38px; }
+            #hero .hero-card .hero-venue { margin-top:5px; padding-block:5px; }
+        }
+    </style>
 </head>
 <body class="selection:bg-gold-500 selection:text-emerald-950">
     <div id="scroll-progress" aria-hidden="true"></div>
