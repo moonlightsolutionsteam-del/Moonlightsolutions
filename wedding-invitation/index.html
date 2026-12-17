@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Nadeem & Dariya · Wedding Invitation">
     <meta property="og:description" content="20 January 2027 · Greenwood Resort | 21 January 2027 · Vintage Farms, Bengaluru. Kindly RSVP by 15 January 2027 to receive your entry pass.">
-    <meta property="og:image" content="https://moonlightsolutions-wedding-invitati.vercel.app/og-wedding-venues.jpg">
+    <meta property="og:image" content="https://moonlightsolutions-wedding-invitati.vercel.app/og-nd-wedding-2027.jpg">
     <meta property="og:url" content="https://moonlightsolutions-wedding-invitati.vercel.app/">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -638,6 +638,37 @@
             #hero .lantern,#hero .lantern svg { animation:none!important; }
         }
     </style>
+    <style id="wedding-finishing-touches">
+        .wedding-note { width:min(100%,34rem); margin:24px auto 10px; color:#fff3d8; font-size:clamp(1rem,4vw,1.22rem); line-height:1.6; }
+        .wedding-note cite { display:block; font:2.3rem/1.2 "Great Vibes",Georgia,serif; color:#ffe3a5; margin-top:6px; }
+        .wedding-ticket:first-child { background:linear-gradient(155deg,#fff4d6,#f5d48f); }
+        .wedding-ticket:nth-child(2) { background:linear-gradient(155deg,#fffdf6,#f2e5c9); border-color:#eddaa7; }
+        #tab-panel .day1-programme > header { background:#ffbd4226; border-bottom-color:#ffcf7a; }
+        #tab-panel .day2-programme > header { background:#fff5de22; border-bottom-color:#fff0c8; }
+        #tab-panel .programme-heading { padding:14px; border-radius:12px 12px 0 0; }
+        .arrival-times { color:#fff2d6; border-top:1px dashed #ffe4aa85; margin:0 0 16px; padding-top:12px; font-size:.85rem; line-height:1.65; }
+        #rsvp-review-events { padding:10px 14px; margin:0 auto; text-align:left; font-size:.84rem; color:#174c52; background:#e4f4ef; border-radius:12px; }
+        #rsvp-review-events li + li { margin-top:5px; }
+        .hero-enter.reveal-carry .hs-drop { animation:monogram-land .72s ease-out both!important; }
+        @keyframes monogram-land {
+            0% { transform:translateY(-8px) scale(.8); filter:drop-shadow(0 0 15px #ffe2a2); opacity:.55; }
+            100% { transform:none; filter:none; opacity:1; }
+        }
+        @media (max-width:570px) {
+            #hero .hero-cover { min-height:0; padding-block:30px 26px; }
+            #hero .hero-card { padding:23px 14px 20px; }
+            #hero .hero-card .hs-drop { width:42px; height:42px; }
+            #hero .hero-card .font-arabic { font-size:clamp(1.33rem,5.1vw,1.85rem); }
+            #hero .hero-card .names { font-size:clamp(2.65rem,10vw,3.7rem); line-height:1.07; }
+            #hero .hero-card .hero-venue { letter-spacing:.13em; line-height:1.5; }
+            #hero .hero-card .font-light { margin-block:9px 12px; }
+            #hero .hero-actions { margin-top:14px; }
+            #hero .rsvp-deadline { margin-top:12px; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            .hero-enter.reveal-carry .hs-drop { animation:none!important; }
+        }
+    </style>
 </head>
 <body class="selection:bg-gold-500 selection:text-emerald-950">
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -755,7 +786,7 @@
                 <a href="#itinerary" class="glass glow-hover px-6 py-3 rounded-full text-gold-300 font-cinzel text-xs font-bold tracking-widest hover:bg-gold-500 hover:text-emerald-950"><i class="fas fa-scroll mr-2"></i>VIEW PROGRAMME</a>
                 <button onclick="openRsvp()" class="rsvp-cta btn-gold px-6 py-3 rounded-full font-cinzel text-xs font-bold tracking-widest glow"><i class="fas fa-envelope-open-text mr-2"></i>RSVP NOW</button>
             </div>
-            <p class="hs relative mt-5 max-w-sm text-[11px] sm:text-xs text-gold-300/90 font-cinzel tracking-[.15em] leading-relaxed" style="--d:3.25s"><i class="fas fa-bell mr-1.5"></i>KINDLY RSVP BY 15 JANUARY 2027</p>
+            <p class="rsvp-deadline hs relative mt-5 max-w-sm text-[11px] sm:text-xs text-gold-300/90 font-cinzel tracking-[.15em] leading-relaxed" style="--d:3.25s"><i class="fas fa-bell mr-1.5"></i>KINDLY RSVP BY 15 JANUARY 2027</p>
             </div>
             <div class="celebration-glance" role="group" aria-label="Wedding programme at a glance">
                 <article class="wedding-ticket">
@@ -787,6 +818,10 @@
                     </div>
                 </article>
             </div>
+            <blockquote class="wedding-note">
+                Please keep us in your duas as we begin our life together. We look forward to celebrating with you.
+                <cite>Nadeem &amp; Dariya</cite>
+            </blockquote>
             <div class="hero-countdown hs relative my-8 w-full max-w-lg px-2" style="--d:2.95s">
                 <p class="font-cinzel text-[10px] sm:text-xs tracking-[.2em] text-gold-400/80 mb-4 uppercase">Counting down to the celebration</p>
                 <div class="grid grid-cols-4 gap-2 sm:gap-4" role="timer" aria-live="off">
@@ -1056,17 +1091,20 @@
                 </details>
 
                 <p id="rsvp-error" class="text-sm text-red-300 min-h-[1em]" role="alert"></p>
-                <button type="submit" class="btn-gold w-full py-4 rounded-xl text-base font-bold tracking-wide glow"><i class="fab fa-whatsapp mr-2" aria-hidden="true"></i>Continue to WhatsApp</button>
+                <button type="submit" class="btn-gold w-full py-4 rounded-xl text-base font-bold tracking-wide glow">Review RSVP</button>
             </form>
 
             <div id="rsvp-success" class="hidden text-center space-y-3">
                 <p class="font-cinzel text-xs text-gold-400 tracking-widest uppercase">JazakAllah Khair</p>
+                <div id="pass-whatsapp" class="hidden space-y-3">
+                    <p class="text-sm font-semibold">Your RSVP is ready to review</p>
+                    <ul id="rsvp-review-events"></ul>
+                    <p class="text-xs text-ivory-200/80">Open WhatsApp and tap <strong>Send</strong> to complete your RSVP.</p>
+                    <a id="pass-whatsapp-link" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-bold"><i class="fab fa-whatsapp" aria-hidden="true"></i>Open WhatsApp</a>
+                    <button id="rsvp-edit" type="button" class="hidden text-sm underline underline-offset-4">Edit selections</button>
+                </div>
                 <h4 class="font-cinzel text-xl font-bold gold-text">Your Entry Pass</h4>
                 <canvas id="pass-cv" class="mx-auto w-full max-w-[20rem] rounded-2xl glow" aria-label="Your wedding entry pass"></canvas>
-                <div id="pass-whatsapp" class="hidden space-y-2">
-                    <p class="text-xs text-ivory-200/80">Tap <strong>Send</strong> in WhatsApp to complete your RSVP. Then save your entry pass.</p>
-                    <a id="pass-whatsapp-link" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-bold"><i class="fab fa-whatsapp" aria-hidden="true"></i>Open WhatsApp</a>
-                </div>
                 <p class="text-xs text-ivory-200/60">Save this pass to your phone and show it at the entrance. You can reopen it any time from this page.</p>
                 <div id="cal-links" class="glass rounded-xl p-3 text-xs text-ivory-200/85 space-y-2 text-left"></div>
                 <div class="flex flex-wrap justify-center gap-3 pt-1">
@@ -1127,12 +1165,12 @@
               address:'Greenwood Resort, Tharalu Estate, Kanakapura Road, Bengaluru',
               query:'Greenwood Holidays Resort, Tharalu Estate, Kanakapura Road, Bengaluru',
               desc:'Tharalu Estate, off Kanakapura Road, Bengaluru.',
-              details:['Arrival, games & pool','Haldi & Mehendi, Shukrana and DJ Night'] },
+              arrival:['Arrival and welcome from 12:00 PM'], details:['Arrival, games & pool','Haldi & Mehendi, Shukrana and DJ Night'] },
             { badge:'DAY 2 · 21 JANUARY', icon:'fa-hotel', name:'Vintage Farms',
               address:'Vintage Farms, Vintage Farms Road, Tharalu Post, Kanakapura Road, Bengaluru',
               query:'Vintage Farms, Vintage Farms Road, Tharalu Post, Kanakapura Road, Bengaluru',
               desc:'Vintage Farms Road, Tharalu Post, off Kanakapura Road, Bengaluru.',
-              details:['Nikah & Julwa','Reception / Walima'] }
+              arrival:['Nikah guests, please arrive by 9:30 AM','Reception guests, please arrive by 6:15 PM'], details:['Nikah & Julwa','Reception / Walima'] }
         ];
 
         // ---------- Render ----------
@@ -1158,8 +1196,8 @@
         const TONES = { marigold: '#ffb020', ivory: '#fff1c9', fuchsia: '#ff4f93' };
 
         function renderDay(d) {
-            const wrap = el('div', 'glass-deep rounded-2xl p-6 sm:p-8');
-            const head = el('div', 'flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b border-gold-500/20 pb-4 mb-6');
+            const wrap = el('div', 'glass-deep rounded-2xl p-6 sm:p-8 ' + d.id + '-programme');
+            const head = el('header', 'programme-heading flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b mb-6');
             const left = el('div');
             left.append(el('span', 'font-cinzel text-xs text-gold-400 tracking-widest uppercase', d.date), el('h3', 'font-cinzel text-2xl font-bold text-ivory-50 mt-1', d.title));
             const pill = el('span', 'inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-cinzel text-gold-300 bg-emerald-900/80 border border-gold-500/30');
@@ -1265,7 +1303,9 @@
             const a = el('a', 'block w-full py-3 rounded-xl glass text-center font-cinzel text-xs text-gold-300 font-semibold tracking-wider hover:bg-gold-500 hover:text-emerald-950 transition-colors');
             a.href = v.url || mapUrl(v.query); a.target = '_blank'; a.rel = 'noopener';
             a.innerHTML = '<i class="fas fa-directions mr-2"></i>'; a.append('GET DIRECTIONS'); a.setAttribute('aria-label', 'Get directions to ' + v.name + ' on Google Maps');
-            card.append(top, a);
+            const arrivals = el('ul', 'arrival-times');
+            v.arrival.forEach(time => arrivals.append(el('li', '', time)));
+            card.append(top, arrivals, a);
             document.getElementById('venue-grid').append(card);
         });
 
@@ -1369,13 +1409,44 @@
         const storePass = p => { try { localStorage.setItem(PASS_KEY, JSON.stringify(p)); } catch (e) {} };
         function updateCtas() { const has = !!loadPass(); document.querySelectorAll('.rsvp-cta').forEach(b => { b.innerHTML = '<i class="fas ' + (has ? 'fa-ticket' : 'fa-envelope-open-text') + ' mr-2"></i>'; b.append(has ? 'MY ENTRY PASS' : 'RSVP NOW'); }); }
 
-        function showForm() { form.classList.remove('hidden'); document.getElementById('rsvp-success').classList.add('hidden'); }
+        const RSVP_DRAFT_KEY = 'nd27-whatsapp-draft';
+        let editablePassCode = null;
+        let activeDraft;
+        function rememberDraft(draft) {
+            activeDraft = draft;
+            try { sessionStorage.setItem(RSVP_DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
+        }
+        function draftFor(code) {
+            if (activeDraft?.code === code) return activeDraft;
+            try {
+                const draft = JSON.parse(sessionStorage.getItem(RSVP_DRAFT_KEY));
+                return draft?.code === code && typeof draft.body === 'string' ? draft : null;
+            } catch (e) { return null; }
+        }
+        function showForm() {
+            form.classList.remove('hidden');
+            document.getElementById('rsvp-success').classList.add('hidden');
+            modal.firstElementChild.scrollTop = 0;
+        }
+        document.getElementById('rsvp-edit').addEventListener('click', () => {
+            showForm();
+            form.querySelector('input').focus();
+        });
         function showPass(p, justPrepared) {
             form.classList.add('hidden');
             document.getElementById('rsvp-success').classList.remove('hidden');
             const whatsappLink = document.getElementById('pass-whatsapp-link');
-            const showWhatsApp = whatsappLink.dataset.passCode === p.code && whatsappLink.hasAttribute('href');
-            document.getElementById('pass-whatsapp').classList.toggle('hidden', !showWhatsApp);
+            const draft = draftFor(p.code);
+            document.getElementById('pass-whatsapp').classList.toggle('hidden', !draft);
+            if (draft) {
+                whatsappLink.href = 'https://wa.me/' + RSVP_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(draft.body);
+                document.getElementById('rsvp-review-events').replaceChildren(...p.idx.map(i => PASS_EVENTS[i]).filter(Boolean)
+                    .map(event => el('li', '', event.day + ' · ' + event.name + ' · ' + event.venue)));
+            } else {
+                whatsappLink.removeAttribute('href');
+            }
+            document.getElementById('rsvp-edit').classList.toggle('hidden', editablePassCode !== p.code);
+            modal.firstElementChild.scrollTop = 0;
             drawPass(document.getElementById('pass-cv'), p);
             renderCal(p);
             if (justPrepared) petals(3000);
@@ -1465,7 +1536,7 @@
             const vendor = isVendor(), company = vendor ? f.company.value.trim() : '';
             const side = vendor ? 'Vendor · ' + f.vtype.value : f.side.value;
             const noteText = (company ? 'Company: ' + company + (f.note.value.trim() ? ' | ' : '') : '') + f.note.value.trim();
-            const pass = { code: newCode(), name: f.name.value.trim(), guests: members.length + 1, idx, side, company };
+            const pass = { code: editablePassCode || newCode(), name: f.name.value.trim(), guests: members.length + 1, idx, side, company };
             const veg = Math.min(+f.veg.value || 0, pass.guests);
             const events = idx.map(i => {
                 const event = PASS_EVENTS[i];
@@ -1487,13 +1558,12 @@
                 'Entry pass code: ' + pass.code,
                 ...(noteText ? ['Note: ' + noteText] : [])
             ].join('\n');
-            const whatsappLink = document.getElementById('pass-whatsapp-link');
-            whatsappLink.href = 'https://wa.me/' + RSVP_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(body);
-            whatsappLink.dataset.passCode = pass.code;
+            editablePassCode = pass.code;
+            rememberDraft({ code: pass.code, body });
             storePass(pass);
             showPass(pass, true);
             updateCtas();
-            whatsappLink.click();
+            document.getElementById('pass-whatsapp-link').focus({preventScroll:true});
         }
 
         // Entry pass drawn on a canvas so it can be saved as an image and shown at the entrance
@@ -1511,7 +1581,7 @@
             c.fillText('N&D', 0, r * .06); c.restore();
         }
         function paint(cv, p) {
-            const W = 640, H = 1020; cv.width = W; cv.height = H;
+            const W = 640, H = 1100; cv.width = W; cv.height = H;
             const c = cv.getContext('2d'), gold = c.createLinearGradient(0, 0, W, 0);
             gold.addColorStop(0, '#fff0b8'); gold.addColorStop(.5, '#f5b82e'); gold.addColorStop(1, '#d99a12');
             const bg = c.createRadialGradient(W / 2, 200, 40, W / 2, 400, 800); bg.addColorStop(0, '#27b7b2'); bg.addColorStop(1, '#0e7986');
@@ -1528,19 +1598,17 @@
             const fit = (t, y, size, font, fill, max) => { let s = size; do { c.font = s + 'px ' + font; s -= 2; } while (c.measureText(t).width > max && s > 14); text(t, y, (s + 2) + 'px ' + font, fill); };
             text('ENTRY PASS', 92, '600 22px Cinzel, serif', gold, 8);
             text('Nadeem & Dariya', 168, '66px "Great Vibes", cursive', gold);
-            text('JANUARY 20 · 21, 2027', 214, '600 17px Cinzel, serif', '#fff0b8', 3);
-            text('BENGALURU', 242, '500 13px Cinzel, serif', '#fff0b8', 4);
-            c.fillStyle = gold; c.fillRect(W / 2 - 60, 266, 120, 2);
-            text('ADMIT', 312, '500 13px "Plus Jakarta Sans", sans-serif', '#ffd36b', 6);
-            fit(p.name, 362, 38, '"Plus Jakarta Sans", sans-serif', '#fffdfa', W - 120);
-            if (/^Vendor/.test(p.side || '')) fit([p.company, p.side.replace('Vendor · ', ''), p.guests > 1 ? 'Crew of ' + p.guests : ''].filter(Boolean).join('  ·  '), 396, 18, '"Plus Jakarta Sans", sans-serif', '#fff0b8', W - 120);
-            else text(p.guests > 1 ? 'Party of ' + p.guests : 'Single entry', 396, '500 18px "Plus Jakarta Sans", sans-serif', '#fff0b8');
-            p.idx.forEach((i, n) => {
-                const y = 448 + n * 34, ev = PASS_EVENTS[i] || { day: '', name: '' };
-                fit([ev.day, ev.name, ev.venue].filter(Boolean).join('  ·  '), y, 15, '"Plus Jakarta Sans", sans-serif', '#faf9f6', W - 120);
+            c.fillStyle = gold; c.fillRect(W / 2 - 60, 216, 120, 2);
+            fit(p.name, 280, 48, '"Plus Jakarta Sans", sans-serif', '#fffdfa', W - 120);
+            if (/^Vendor/.test(p.side || '')) fit([p.company, p.side.replace('Vendor · ', ''), p.guests > 1 ? 'Crew of ' + p.guests : ''].filter(Boolean).join('  ·  '), 318, 18, '"Plus Jakarta Sans", sans-serif', '#fff0b8', W - 120);
+            else text(p.guests > 1 ? 'Party of ' + p.guests : 'Single entry', 318, '500 18px "Plus Jakarta Sans", sans-serif', '#fff0b8');
+            p.idx.map(i => PASS_EVENTS[i]).filter(Boolean).forEach((event, n) => {
+                const y = 375 + n * 83;
+                text(event.day + ' · ' + event.venue, y, '700 24px "Plus Jakarta Sans", sans-serif', '#fff0b8');
+                fit(event.name, y + 29, 20, '"Plus Jakarta Sans", sans-serif', '#faf9f6', W - 120);
             });
             // QR code on a light tile so scanners can read it
-            const qy = 570, qs = 280, qx = (W - qs) / 2;
+            const qy = 625, qs = 300, qx = (W - qs) / 2;
             c.fillStyle = '#faf9f6'; c.beginPath(); c.roundRect ? c.roundRect(qx - 18, qy - 18, qs + 36, qs + 36, 14) : c.rect(qx - 18, qy - 18, qs + 36, qs + 36); c.fill();
             try {
                 const qr = qrcode(0, 'M'); qr.addData('NDW27-' + p.code + '-G' + p.guests + '-E' + p.idx.map(i => i + 1).join('')); qr.make();
@@ -1548,9 +1616,9 @@
                 c.fillStyle = '#064e57';
                 for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) c.fillRect(qx + off + k * m, qy + off + r * m, m, m);
             } catch (err) { text('QR unavailable', qy + qs / 2, '16px sans-serif', '#064e57'); }
-            text('PASS CODE', 906, '500 12px "Plus Jakarta Sans", sans-serif', '#ffd36b', 6);
-            text(p.code, 950, '600 36px Cinzel, serif', gold, 8);
-            text('Please show this pass at the entrance', 992, 'italic 15px "Plus Jakarta Sans", sans-serif', '#fff0b8');
+            text('PASS CODE', 978, '500 12px "Plus Jakarta Sans", sans-serif', '#ffd36b', 6);
+            text(p.code, 1021, '600 36px Cinzel, serif', gold, 8);
+            text('Please show this pass at the entrance', 1062, 'italic 15px "Plus Jakarta Sans", sans-serif', '#fff0b8');
         }
         function savePass() {
             const cv = document.getElementById('pass-cv');
@@ -1570,7 +1638,9 @@
         const backgroundAudio = document.getElementById('bg-music');
         let musicWanted = true;
         try { musicWanted = localStorage.getItem('nd27-music') !== 'muted'; } catch (e) {}
-        backgroundAudio.volume = .45;
+        const weddingMusicVolume = .25;
+        backgroundAudio.volume = weddingMusicVolume;
+        let musicFade;
         function updateMusicIcon() {
             const playing = !backgroundAudio.paused && !backgroundAudio.ended;
             const enabled = musicWanted && playing;
@@ -1596,7 +1666,19 @@
             try { localStorage.setItem('nd27-music',musicWanted ? 'on' : 'muted'); } catch (e) {}
             updateMusicIcon();
         }
-        backgroundAudio.addEventListener('play', () => { if (!musicWanted) backgroundAudio.pause(); });
+        backgroundAudio.addEventListener('play', () => {
+            if (!musicWanted) { backgroundAudio.pause(); return; }
+            cancelAnimationFrame(musicFade);
+            backgroundAudio.volume = 0;
+            const start = performance.now();
+            function fade(now) {
+                if (backgroundAudio.paused) return;
+                const progress = Math.min(1, (now - start) / 1400);
+                backgroundAudio.volume = weddingMusicVolume * progress;
+                if (progress < 1) musicFade = requestAnimationFrame(fade);
+            }
+            musicFade = requestAnimationFrame(fade);
+        });
         ['play','pause','ended','error'].forEach(event => backgroundAudio.addEventListener(event,updateMusicIcon));
         updateMusicIcon();
         // Returning guests may arrive directly at the programme; browsers require interaction for audio.
@@ -1633,6 +1715,7 @@
                 background.forEach(n => n.inert = false);
                 document.body.style.overflow = '';
                 document.body.classList.add('hero-enter');
+                if (revealed) document.body.classList.add('reveal-carry');
                 intro.classList.add('intro-exit');
                 intro.inert = true;
                 document.querySelector('#topnav .rsvp-cta').focus({preventScroll:true});
